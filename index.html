@@ -176,6 +176,7 @@ details li{margin:6px 0}details b{color:var(--ink)}
 .card .diffs .dbtn b{font-size:19px}
 .card .diffs .dbtn small{font-size:13px;font-weight:500;color:#3f5a64}
 .card .diffs .dbtn.on{border-color:#0f3446}
+.card .diffs .dbtn small.sv{color:#8a5a12;font-weight:600}
 .card .note{font-size:13px;color:#6b7f86}
 .board tr.me td{background:#fbe7b0;font-weight:600}
 .empty{color:#6b7f86;margin:16px 0}
@@ -223,7 +224,7 @@ timeUp:'Süre doldu',again:'Yeniden oyna',freeSwap:'Boncuk ücretsiz değiştiri
 chooseLang:'Choose your language<br>Dilini seç',nameTitle:'Adın ne?',nameLabel:'Sıralamada görünecek adın',namePh:'Örneğin Murat',defaultName:'Oyuncu',ok:'Tamam',
 hello:'Merhaba, {n}',changeName:'adı değiştir',newGame:'Yeni oyun',resume:'Devam et',howTo:'Nasıl oynanır',leaderboard:'Sıralama',resumeInfo:'Kaldığın yer: <b>Seviye {l}</b> · {s} puan{t}',resumeTime:' · {t} sn kaldı',resumeNext:' · sıradaki seviye hazır',
 tutTitle:'Nasıl oynanır',gotIt:'Anladım',newFeat:'Yeni özellik · Seviye {l}',startLevel:'Başla · Seviye {l}',targetIs:'Hedef: {g} puan',
-paused:'Duraklatıldı',mainMenu:'Ana menü',boardTitle:'Sıralama',boardNote:'Her oyuncunun bu cihazdaki son oyunu. Sıralama puanı = toplam × zorluk çarpanı.',boardEmpty:'Henüz kayıt yok. İlk skoru sen yap!',thName:'Oyuncu',thDiff:'Zorluk',diffTitle:'Zorluk seç',diffNote:'Sıralama puanı = toplam puan × zorluk çarpanı.',d_easy:'Kolay',d_normal:'Normal',d_hard:'Zor',dd_easy:'150 sn · düşük hedefler · hafif cezalar · sıralama ×0,7',dd_normal:'120 sn · standart hedefler · sıralama ×1',dd_hard:'100 sn · yüksek hedefler · ağır cezalar · kısa kombo süresi · sıralama ×1,4',rankPts:'{d} ×{m} → <b>{p}</b> sıralama puanı',world:'Dünya',device:'Bu cihaz',worldLoading:'Dünya sıralaması yükleniyor…',worldErr:'Dünya sıralamasına bağlanılamadı. İnternet bağlantını kontrol et.',yourRank:'Dünyada <b>{r}.</b> sıradasın · son skorun {s}',removeMe:'Adımı dünya sıralamasından kaldır',removed:'Adın dünya sıralamasından kaldırıldı.',worldMsg:'Dünya sıralamasında {r}. sıradasın!',thLevel:'Seviye',thScore:'Puan',back:'Geri',
+paused:'Duraklatıldı',mainMenu:'Ana menü',boardTitle:'Sıralama',boardNote:'Her oyuncunun bu cihazdaki son oyunu. Sıralama puanı = toplam × zorluk çarpanı.',boardEmpty:'Henüz kayıt yok. İlk skoru sen yap!',thName:'Oyuncu',contLv:'Devam et · Seviye {l}',retryLv:'Tekrar dene · Seviye {l}',startOver:'Baştan başla · Seviye 1',savedLv:'Kayıtlı ilerleme: Seviye {l}',progInfo:'Kaldığın seviye: <b>Seviye {l}</b> · {d}',progQ:'Bu zorlukta kayıtlı ilerlemen var. Nereden başlamak istersin?',thDiff:'Zorluk',diffTitle:'Zorluk seç',diffNote:'Sıralama puanı = toplam puan × zorluk çarpanı.',d_easy:'Kolay',d_normal:'Normal',d_hard:'Zor',dd_easy:'150 sn · düşük hedefler · hafif cezalar · sıralama ×0,7',dd_normal:'120 sn · standart hedefler · sıralama ×1',dd_hard:'100 sn · yüksek hedefler · ağır cezalar · kısa kombo süresi · sıralama ×1,4',rankPts:'{d} ×{m} → <b>{p}</b> sıralama puanı',world:'Dünya',device:'Bu cihaz',worldLoading:'Dünya sıralaması yükleniyor…',worldErr:'Dünya sıralamasına bağlanılamadı. İnternet bağlantını kontrol et.',yourRank:'Dünyada <b>{r}.</b> sıradasın · son skorun {s}',removeMe:'Adımı dünya sıralamasından kaldır',removed:'Adın dünya sıralamasından kaldırıldı.',worldMsg:'Dünya sıralamasında {r}. sıradasın!',thLevel:'Seviye',thScore:'Puan',back:'Geri',
 runOver:'Toplam puanın: {s} · Ulaştığın seviye: {l}',rankMsg:'Sıralamada {r}. oldun!',rankNone:'Bu skorla ilk 10\'un dışında kaldın.',total:'Toplam',
 fx_full:'Kusursuz seri!',fx_four:'Dörtlü grup!',fx_gold:'Altın per!',fx_combo:'Kombo ×{c}!',fx_long:'Uzun seri!',
 d_b1:'Bu bir seri: aynı renk, sıralı sayılar. Eksik 4 ve 5 boş yuvada bekliyor.',d_b2:'Kaseden uyan boncuğa dokun…',d_b3:'…sonra ipe dokun: boncuk kendi yerine oturur.',d_b4:'Boşluk kalmadı: Bitir ile puanı al!',d_b5:'Grup: aynı sayı, farklı renkler (en fazla 4).',d_b6:'3 boncuk yeter, Bitir. Süre bitmeden hedefe ulaş!',
@@ -247,7 +248,7 @@ timeUp:"Time's up",again:'Play again',freeSwap:'Bead replaced for free.',discard
 chooseLang:'Choose your language<br>Dilini seç',nameTitle:"What's your name?",nameLabel:'Your name on the leaderboard',namePh:'For example Alex',defaultName:'Player',ok:'OK',
 hello:'Hi, {n}',changeName:'change name',newGame:'New game',resume:'Continue',howTo:'How to play',leaderboard:'Leaderboard',resumeInfo:'Where you left off: <b>Level {l}</b> · {s} points{t}',resumeTime:' · {t} s left',resumeNext:' · next level ready',
 tutTitle:'How to play',gotIt:'Got it',newFeat:'New feature · Level {l}',startLevel:'Start level {l}',targetIs:'Target: {g} points',
-paused:'Paused',mainMenu:'Main menu',boardTitle:'Leaderboard',boardNote:"Each player's latest game on this device. Rank points = total × difficulty multiplier.",boardEmpty:'No scores yet. Set the first one!',thName:'Player',thDiff:'Mode',diffTitle:'Choose difficulty',diffNote:'Rank points = total score × difficulty multiplier.',d_easy:'Easy',d_normal:'Normal',d_hard:'Hard',dd_easy:'150 s · lower targets · light penalties · rank ×0.7',dd_normal:'120 s · standard targets · rank ×1',dd_hard:'100 s · higher targets · heavy penalties · shorter combo window · rank ×1.4',rankPts:'{d} ×{m} → <b>{p}</b> rank points',world:'World',device:'This device',worldLoading:'Loading world leaderboard…',worldErr:'Could not reach the world leaderboard. Check your internet connection.',yourRank:'You are <b>#{r}</b> in the world · your latest score {s}',removeMe:'Remove my name from the world leaderboard',removed:'Your name was removed from the world leaderboard.',worldMsg:"You're #{r} in the world!",thLevel:'Level',thScore:'Score',back:'Back',
+paused:'Paused',mainMenu:'Main menu',boardTitle:'Leaderboard',boardNote:"Each player's latest game on this device. Rank points = total × difficulty multiplier.",boardEmpty:'No scores yet. Set the first one!',thName:'Player',contLv:'Continue · Level {l}',retryLv:'Retry · Level {l}',startOver:'Start over · Level 1',savedLv:'Saved progress: Level {l}',progInfo:'Your level: <b>Level {l}</b> · {d}',progQ:'You have saved progress on this difficulty. Where do you want to start?',thDiff:'Mode',diffTitle:'Choose difficulty',diffNote:'Rank points = total score × difficulty multiplier.',d_easy:'Easy',d_normal:'Normal',d_hard:'Hard',dd_easy:'150 s · lower targets · light penalties · rank ×0.7',dd_normal:'120 s · standard targets · rank ×1',dd_hard:'100 s · higher targets · heavy penalties · shorter combo window · rank ×1.4',rankPts:'{d} ×{m} → <b>{p}</b> rank points',world:'World',device:'This device',worldLoading:'Loading world leaderboard…',worldErr:'Could not reach the world leaderboard. Check your internet connection.',yourRank:'You are <b>#{r}</b> in the world · your latest score {s}',removeMe:'Remove my name from the world leaderboard',removed:'Your name was removed from the world leaderboard.',worldMsg:"You're #{r} in the world!",thLevel:'Level',thScore:'Score',back:'Back',
 runOver:'Total score: {s} · Level reached: {l}',rankMsg:"You're #{r} on the leaderboard!",rankNone:'This score is outside the top 10.',total:'Total',
 fx_full:'Perfect run!',fx_four:'Set of four!',fx_gold:'Golden string!',fx_combo:'Combo ×{c}!',fx_long:'Long run!',
 d_b1:'This is a run: one color, numbers in order. The missing 4 and 5 wait in empty slots.',d_b2:'Tap a bead that fits in the bowl…',d_b3:'…then tap the string: the bead snaps into its spot.',d_b4:'No gaps left: Finish to score!',d_b5:'A set: one number, different colors (up to 4).',d_b6:'3 beads are enough, Finish. Reach the target before time runs out!',
@@ -604,20 +605,29 @@ function beginLevel(){
 function startLevel(){
   Object.assign(G,{target:tgt(G.level),score:0,swaps:has('swap')?3:0,strings:Array.from({length:has('four')?4:3},()=>[]),sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,t0:Date.now(),time:D().time,lastId:null,running:true,inPlay:true});
   G.bag=newBag();G.tray=[take(),take(),take()];
+  setProg(G.diff,G.level,G.total);
   closeOv();say(t('start'));render();saveGame(true);startTimer();
 }
 function resumeGame(){
-  const s=loadSave();if(!s)return newGame();
+  const s=loadSave();if(!s)return diffPick();
   if(s.phase==='next'){G={level:s.level,total:s.total,diff:s.diff||'normal'};beginLevel();return}
   uid=Math.max(uid,s.uid||0);
   G={diff:s.diff||'normal',level:s.level,total:s.total,score:s.score,target:s.target,swaps:s.swaps,strings:s.strings,tray:s.tray,bag:s.bag,sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,lastId:null,time:s.time,running:true,inPlay:true};
   G.t0=Date.now()-(D().time-G.time)*1000;
   closeOv();say(t('start'));render();startTimer();
 }
+const prog=()=>{try{return JSON.parse(st('beadline.progress')||'{}')}catch(e){return {}}};
+function setProg(diff,level,total){const p=prog();p[diff]={level,total};st('beadline.progress',JSON.stringify(p))}
+function contGame(diff){const p=prog()[diff];if(!p)return newGame(diff);st('beadline.save',null);st('beadline.diff',diff);G={level:p.level,total:p.total||0,diff};beginLevel()}
 function newGame(diff){st('beadline.save',null);lastDiff=diff;st('beadline.diff',diff);G={level:1,total:0,diff};beginLevel()}
 function diffPick(){
   const cur=st('beadline.diff')||'normal';
-  show(`<h2>${t('diffTitle')}</h2><div class="row diffs">${['easy','normal','hard'].map(d=>`<button class="dbtn ${d===cur?'on':''}" data-act="diff" data-d="${d}"><b>${t('d_'+d)}</b><small>${t('dd_'+d)}</small></button>`).join('')}</div><p class="note">${t('diffNote')}</p><button class="link" data-act="home">${t('back')}</button>`);
+  show(`<h2>${t('diffTitle')}</h2><div class="row diffs">${['easy','normal','hard'].map(d=>`<button class="dbtn ${d===cur?'on':''}" data-act="diff" data-d="${d}"><b>${t('d_'+d)}</b><small>${t('dd_'+d)}</small>${(prog()[d]||{}).level>1?`<small class="sv">${t('savedLv',{l:prog()[d].level})}</small>`:''}</button>`).join('')}</div><p class="note">${t('diffNote')}</p><button class="link" data-act="home">${t('back')}</button>`);
+}
+function progPick(d){
+  const p=prog()[d];
+  if(!p||p.level<=1)return newGame(d);
+  show(`<h2>${t('d_'+d)}</h2><p>${t('progQ')}</p><div class="row"><button data-act="cont" data-d="${d}">${t('contLv',{l:p.level})}</button><button class="alt" data-act="fresh" data-d="${d}">${t('startOver')}</button></div><button class="link" data-act="new">${t('back')}</button>`);
 }
 function pauseGame(){
   if(!G.running||G.over)return;
@@ -629,6 +639,7 @@ function end(win){
   if(win){
     const left=Math.max(0,Math.ceil(G.time)),stars=left>=45?3:left>=20?2:1;
     G.total+=G.score;
+    setProg(G.diff,G.level+1,G.total);
     st('beadline.save',JSON.stringify({phase:'next',diff:G.diff,level:G.level+1,total:G.total}));
     show(`<h2>${t('winTitle',{l:G.level})}</h2><p class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p><p>${t('winText',{s:G.score,t:left})}</p><p>${t('total')}: <b>${G.total}</b> · ${t('nextTarget')} <b>${tgt(G.level+1)}</b></p><button data-act="next">${t('cont')}</button>`);
     fanfare();burstAt(innerWidth/2,innerHeight*.3,['#ffe08a','#ff6b5e','#5a9bff','#ffffff'],80,8,'conf');
@@ -636,7 +647,7 @@ function end(win){
     const raw=G.total+G.score,final=Math.round(raw*D().rank),rank=addBoard(final,G.level);
     st('beadline.save',null);
     recordLatest(final,G.level);
-    show(`<h2>${t('timeUp')}</h2><p>${t('runOver',{l:G.level,s:raw})}</p><p>${t('rankPts',{d:t('d_'+G.diff),m:num(D().rank),p:final})}</p><p><b>${rank?t('rankMsg',{r:rank}):t('rankNone')}</b></p><p id="wr"></p><div class="row"><button data-act="new">${t('again')}</button><button class="alt" data-act="board">${t('leaderboard')}</button><button class="alt" data-act="home">${t('mainMenu')}</button></div>`);
+    show(`<h2>${t('timeUp')}</h2><p>${t('runOver',{l:G.level,s:raw})}</p><p>${t('rankPts',{d:t('d_'+G.diff),m:num(D().rank),p:final})}</p><p><b>${rank?t('rankMsg',{r:rank}):t('rankNone')}</b></p><p id="wr"></p><div class="row"><button data-act="cont" data-d="${G.diff}">${t('retryLv',{l:G.level})}</button><button class="alt" data-act="fresh" data-d="${G.diff}">${t('startOver')}</button><button class="alt" data-act="board">${t('leaderboard')}</button><button class="alt" data-act="home">${t('mainMenu')}</button></div>`);
     if(rank&&rank<=3)burstAt(innerWidth/2,innerHeight*.3,['#ffe08a','#ffffff'],60,7,'conf');
     if(CFG())pushBest().then(r=>{const w=$('#wr');if(r&&w)w.innerHTML=`<b>${esc(t('worldMsg',{r}))}</b>`});
   }
@@ -653,9 +664,9 @@ function namePick(){
 }
 function home(){
   G.running=false;
-  const sv=loadSave();
+  const sv=loadSave(),ld=st('beadline.diff')||'normal',lp=!sv&&prog()[ld]&&prog()[ld].level>1?prog()[ld]:null;
   const info=sv?t('d_'+(sv.diff||'normal'))+' · '+t('resumeInfo',{l:sv.level,s:sv.phase==='next'?sv.total:(sv.total||0)+sv.score,t:sv.phase==='next'?t('resumeNext'):t('resumeTime',{t:Math.ceil(sv.time)})}):'';
-  show(`<h2>Beadline</h2>${langBtns(false)}<p>${t('hello',{n:esc(NAME||t('defaultName'))})} <button class="link" data-act="name">${t('changeName')}</button></p>${sv?`<div class="resume">${info}</div>`:''}<div class="row">${sv?`<button data-act="resume">${t('resume')}</button><button class="alt" data-act="new">${t('newGame')}</button>`:`<button data-act="new">${t('newGame')}</button>`}<button class="alt" data-act="tut">${t('howTo')}</button><button class="alt" data-act="board">${t('leaderboard')}</button></div>`);
+  show(`<h2>Beadline</h2>${langBtns(false)}<p>${t('hello',{n:esc(NAME||t('defaultName'))})} <button class="link" data-act="name">${t('changeName')}</button></p>${sv?`<div class="resume">${info}</div>`:lp?`<div class="resume">${t('progInfo',{l:lp.level,d:t('d_'+ld)})}</div>`:''}<div class="row">${sv?`<button data-act="resume">${t('resume')}</button><button class="alt" data-act="new">${t('newGame')}</button>`:lp?`<button data-act="cont" data-d="${ld}">${t('contLv',{l:lp.level})}</button><button class="alt" data-act="new">${t('newGame')}</button>`:`<button data-act="new">${t('newGame')}</button>`}<button class="alt" data-act="tut">${t('howTo')}</button><button class="alt" data-act="board">${t('leaderboard')}</button></div>`);
 }
 function boardView(tab){
   const cfg=!!CFG();tab=tab||(cfg?'world':'device');
@@ -757,7 +768,9 @@ document.addEventListener('click',e=>{
     else if(k==='menu'){if(G.running)pauseGame();else if(!$('#ov').classList.contains('on'))home()}
     else if(k==='name')namePick();
     else if(k==='new')diffPick();
-    else if(k==='diff')newGame(a.dataset.d);
+    else if(k==='diff')progPick(a.dataset.d);
+    else if(k==='cont')contGame(a.dataset.d);
+    else if(k==='fresh')newGame(a.dataset.d);
     else if(k==='resume')resumeGame();
     else if(k==='home')home();
     else if(k==='board')boardView();

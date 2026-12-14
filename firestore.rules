@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Her oyuncunun tek satırı (belge kimliği = anonim Firebase kimliği). Sıralama oyuncunun SON oyununa göre.
+    match /players/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['name', 'score', 'level', 'diff', 'lang', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'score', 'level', 'diff', 'lang', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 16
+        && request.resource.data.level is int
+        && request.resource.data.level >= 1
+        && request.resource.data.level <= 60
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= request.resource.data.level * 2100 + 1000
+        && request.resource.data.diff in ['easy', 'normal', 'hard']
+        && request.resource.data.lang in ['tr', 'en']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

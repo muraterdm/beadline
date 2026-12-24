@@ -92,6 +92,7 @@ h1 span{color:var(--gold)}
 
 <style>
 .strings{display:grid;gap:12px;margin-top:16px}
+.strings.many{gap:7px;margin-top:10px}.strings.many .str{padding:5px 10px 3px}.strings.many .hd{font-size:13px}.strings.many .hd .bt button{padding-top:3px;padding-bottom:3px;min-height:0}.strings.many .cord{min-height:46px}.strings.many .cord .bd{--s:min(36px,calc((100vw - 110px) / 7))}
 .str{position:relative;background:linear-gradient(#174556,#0f3241);border-radius:18px;padding:10px 12px 8px;box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 0 0 2px transparent;transition:box-shadow .15s}
 .str.fit{box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 0 0 2px var(--ok)}
 .str.nofit{opacity:.72}
@@ -212,7 +213,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const L10N={
 tr:{level:'Seviye',target:'hedef',points:'puan',bag:'Torbada',next:'Sıradaki',discard:'Kenara at',swaps:'Yer değiştir',rules:'Kurallar',sec:'sn',free:'ücretsiz',dec:',',
 stuck:'Hiçbir boncuk iplere uymuyor. Kenara atmak şimdi ücretsiz, sıradaki boncuk uyacak. İstersen bir ipi <b>Çöz</b>.',
-rulesList:'<li>Kaseden bir boncuğa, sonra bir ipe dokun.</li><li>İp ya <b>seri</b> (aynı renk, 1–7 arası farklı sayılar) ya da <b>grup</b> (aynı sayı, farklı renkler, en fazla 4) olur. Boncuk sayısının yerine oturur; eksik sayılar <b>boş yuva</b> olarak bekler.</li><li>İpe uymayan boncuk takılamaz, dolu ipe boncuk eklenemez. Uymayan boncuğu <b>kenara at</b> (süre cezası). Hiçbir boncuk uymazsa kenara atmak ücretsizdir. <b>Çöz</b> bir ipi boşaltır (süre cezası).</li><li>Boşluksuz ve en az 3 boncuklu ipi <b>Bitir</b>. 4\'lü grup ×2, 1\'den 7\'ye tam seri +50.</li><li>Yeni özellikler seviye atladıkça açılır: nazar boncuğu (2), altın boncuk (3), kum saati (4), yer değiştirme (5), kombo (6), dördüncü ip (7).</li>',
+rulesList:'<li>Kaseden bir boncuğa, sonra bir ipe dokun.</li><li>İp ya <b>seri</b> (aynı renk, 1–7 arası farklı sayılar) ya da <b>grup</b> (aynı sayı, farklı renkler, en fazla 4) olur. Boncuk sayısının yerine oturur; eksik sayılar <b>boş yuva</b> olarak bekler.</li><li>İpe uymayan boncuk takılamaz, dolu ipe boncuk eklenemez. Uymayan boncuğu <b>kenara at</b> (süre cezası). Hiçbir boncuk uymazsa kenara atmak ücretsizdir. <b>Çöz</b> bir ipi boşaltır (süre cezası).</li><li>Boşluksuz ve en az 3 boncuklu ipi <b>Bitir</b>. 4\'lü grup ×2, 1\'den 7\'ye tam seri +50.</li><li>Yeni özellikler seviye atladıkça açılır: nazar boncuğu (2), altın boncuk (3), kum saati (4), yer değiştirme (5), kombo (6), dördüncü ip (7), beşinci ip (11).</li>',
 colors:['kırmızı','mavi','siyah','sarı'],emptyStr:'boş ip',runOrSet:'seri ya da grup',runFull:'seri dolu',setFull:'grup dolu',run:'seri',wild:'joker',waiting:'{w} bekleniyor',setOf:"{n}'ler grubu",
 eyeAria:'nazar boncuğu, joker',goldAria:', altın',timeAria:', kum saati',beadAria:'boncuk',ghostAria:'{v} bekleniyor',
 strN:'{i}. ip',undo:'Çöz',undoAria:'{i}. ipi çöz',finish:'Bitir',ph:'boncuk dizmek için dokun',combo:'Kombo',
@@ -233,10 +234,10 @@ f_gold_t:'Altın boncuk',f_gold_d:'Altın boncuğun takıldığı ipin bütün p
 f_time_t:'Kum saati boncuğu',f_time_d:'Üzerinde kum saati olan boncuğu ipe dizince süreye 8 saniye eklenir.',d_t1:'Kum saatli boncuk kasede.',d_t2:'İpe dizince +8 saniye!',
 f_swap_t:'Yer değiştirme',f_swap_d:'Her seviyede 3 hakkın var. İpteki bir boncuğa dokun, sonra kasedeki bir boncuğa, başka bir ipteki boncuğa ya da başka bir ipe dokun.',d_s1:'İpteki 6\'ya dokun: havaya kalkar.',d_s2:'Kasedeki mavi 5\'e dokun: yer değiştirirler.',d_s3:'Artık bir 5\'ler grubu oldu.',
 f_combo_t:'Kombo',f_combo_d:'7 saniye içinde peş peşe ip bitirirsen çarpan büyür: ×1,25, ×1,5 … en fazla ×2.',d_c1:'Bir ipi bitir…',d_c2:'…hemen ardından diğerini: kombo!',
-f_four_t:'Dördüncü ip',f_four_d:'Masada artık 4 ip var. Daha çok seçenek, daha yüksek hedefler.',d_f1:'3 ip…',d_f2:'…artık 4 ip!'},
+f_four_t:'Dördüncü ip',f_four_d:'Masada artık 4 ip var. Daha çok seçenek, daha yüksek hedefler.',d_f1:'3 ip…',d_f2:'…artık 4 ip!',f_five_t:'Beşinci ip',f_five_d:'Masaya 5. ip geldi! Hedefler zorlaşırken daha çok per kurarak yetişebilirsin.',d_v1:'4 ip…',d_v2:'…artık 5 ip!'},
 en:{level:'Level',target:'target',points:'points',bag:'In bag',next:'Next',discard:'Discard',swaps:'Swaps',rules:'How to play',sec:'s',free:'free',dec:'.',
 stuck:'No bead fits any string. Discarding is free now and the next bead will fit. Or <b>Untie</b> a string.',
-rulesList:'<li>Tap a bead in the bowl, then tap a string.</li><li>A string is either a <b>run</b> (one color, different numbers 1–7) or a <b>set</b> (one number, different colors, up to 4). Each bead snaps to its number\'s spot; missing numbers wait as <b>empty slots</b>.</li><li>A bead that doesn\'t fit can\'t be added, and a full string takes no more. <b>Discard</b> a bead that fits nowhere (time penalty); it\'s free when nothing fits. <b>Untie</b> empties a string (time penalty).</li><li><b>Finish</b> a string with no gaps and at least 3 beads. A set of 4 scores ×2, a full 1–7 run +50.</li><li>New features unlock as you level up: evil eye bead (2), gold bead (3), hourglass (4), swaps (5), combo (6), a fourth string (7).</li>',
+rulesList:'<li>Tap a bead in the bowl, then tap a string.</li><li>A string is either a <b>run</b> (one color, different numbers 1–7) or a <b>set</b> (one number, different colors, up to 4). Each bead snaps to its number\'s spot; missing numbers wait as <b>empty slots</b>.</li><li>A bead that doesn\'t fit can\'t be added, and a full string takes no more. <b>Discard</b> a bead that fits nowhere (time penalty); it\'s free when nothing fits. <b>Untie</b> empties a string (time penalty).</li><li><b>Finish</b> a string with no gaps and at least 3 beads. A set of 4 scores ×2, a full 1–7 run +50.</li><li>New features unlock as you level up: evil eye bead (2), gold bead (3), hourglass (4), swaps (5), combo (6), a fourth string (7), a fifth string (11).</li>',
 colors:['red','blue','black','yellow'],emptyStr:'empty string',runOrSet:'run or set',runFull:'run complete',setFull:'set complete',run:'run',wild:'wild',waiting:'waiting for {w}',setOf:'set of {n}s',
 eyeAria:'evil eye bead, wild',goldAria:', gold',timeAria:', hourglass',beadAria:'bead',ghostAria:'waiting for {v}',
 strN:'String {i}',undo:'Untie',undoAria:'Untie string {i}',finish:'Finish',ph:'tap to string a bead',combo:'Combo',
@@ -257,7 +258,7 @@ f_gold_t:'Gold bead',f_gold_d:'The whole string that holds a gold bead scores do
 f_time_t:'Hourglass bead',f_time_d:'String a bead with an hourglass on it to add 8 seconds to the clock.',d_t1:'An hourglass bead is in the bowl.',d_t2:'String it for +8 seconds!',
 f_swap_t:'Swaps',f_swap_d:'You get 3 per level. Tap a bead on a string, then a bead in the bowl, a bead on another string, or another string.',d_s1:'Tap the 6 on the string: it lifts up.',d_s2:'Tap the blue 5 in the bowl: they swap places.',d_s3:'Now it is a set of 5s.',
 f_combo_t:'Combo',f_combo_d:'Finish strings within 7 seconds of each other to grow a multiplier: ×1.25, ×1.5 … up to ×2.',d_c1:'Finish one string…',d_c2:'…then the next one right away: combo!',
-f_four_t:'Fourth string',f_four_d:'There are now 4 strings on the table. More options, higher targets.',d_f1:'3 strings…',d_f2:'…now 4 strings!'}
+f_four_t:'Fourth string',f_four_d:'There are now 4 strings on the table. More options, higher targets.',d_f1:'3 strings…',d_f2:'…now 4 strings!',f_five_t:'Fifth string',f_five_d:'A 5th string joins the table! Build more strings to keep up with rising targets.',d_v1:'4 strings…',d_v2:'…now 5 strings!'}
 };
 const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 let LANG=st('beadlineLang'),langSaved=!!LANG;
@@ -272,9 +273,9 @@ const COL=[{c:'222 46 40',g:'255 120 110',h:'#ff6b5e'},{c:'35 110 235',g:'130 18
 const MAXN=7;
 const DIFFS={easy:{time:150,tm:.8,disc:2,untie:3,combo:9000,rank:.7},normal:{time:120,tm:1,disc:3,untie:5,combo:7000,rank:1},hard:{time:100,tm:1.15,disc:4,untie:7,combo:5000,rank:1.4}};
 const D=()=>DIFFS[G.diff]||DIFFS.normal;
-const tgt=lv=>Math.round((101+(lv-1)*60)*D().tm);
+const tgt=lv=>Math.round((101+Math.min(lv-1,9)*60+Math.max(0,lv-10)*40)*D().tm);
 let lastDiff=null;
-const FEATS=[{lv:2,key:'joker'},{lv:3,key:'gold'},{lv:4,key:'time'},{lv:5,key:'swap'},{lv:6,key:'combo'},{lv:7,key:'four'}];
+const FEATS=[{lv:2,key:'joker'},{lv:3,key:'gold'},{lv:4,key:'time'},{lv:5,key:'swap'},{lv:6,key:'combo'},{lv:7,key:'four'},{lv:11,key:'five'}];
 const has=(k,lv)=>FEATS.some(f=>f.key===k&&(lv??G.level)>=f.lv);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let G={},uid=0,timer=null,muted=st('boncukMute')==='1',AC=null,lastSave=0;
@@ -442,6 +443,7 @@ function render(){
   $('#bDis').disabled=G.sel===null;
   $('#tray').innerHTML=G.tray.map((b,i)=>`<button class="${G.sel===i?'sel':''} ${b.fresh?'new':''}" data-tray="${i}" aria-label="${t('beadAria')}">${bead(b)}</button>`).join('');
   G.tray.forEach(b=>b.fresh=false);
+  $('#strings').classList.toggle('many',G.strings.length>=4);
   $('#strings').innerHTML=G.strings.map((s,i)=>{
     const done=G.done&&G.done.i===i,show=done?G.done.beads:s;
     const ok=done?null:targetOk(i),m=bestMode(s),full=isFull(s);
@@ -598,12 +600,14 @@ function startTimer(){
   },100);
 }
 function beginLevel(){
-  const f=FEATS.find(x=>x.lv===G.level);
+  let f=FEATS.find(x=>x.lv===G.level);
+  if(!f&&G.level>11&&st('beadline.seen5')!=='1')f=FEATS.find(x=>x.key==='five');
+  if(f&&f.key==='five')st('beadline.seen5','1');
   G.running=false;
   if(f)featureIntro(f);else startLevel();
 }
 function startLevel(){
-  Object.assign(G,{target:tgt(G.level),score:0,swaps:has('swap')?3:0,strings:Array.from({length:has('four')?4:3},()=>[]),sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,t0:Date.now(),time:D().time,lastId:null,running:true,inPlay:true});
+  Object.assign(G,{target:tgt(G.level),score:0,swaps:has('swap')?3:0,strings:Array.from({length:3+(has('four')?1:0)+(has('five')?1:0)},()=>[]),sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,t0:Date.now(),time:D().time,lastId:null,running:true,inPlay:true});
   G.bag=newBag();G.tray=[take(),take(),take()];
   setProg(G.diff,G.level,G.total);
   closeOv();say(t('start'));render();saveGame(true);startTimer();
@@ -715,7 +719,8 @@ const SCRIPTS={
   {cap:'d_s3',do:S=>{S.glow=[0]},w:2200}]},
  combo:{bowl:[],ropes:[[B('a',3,1),B('b',3,2),B('c',3,3)],[B('d',1,4),B('e',2,4),B('f',0,4)]],steps:[
   {cap:'d_c1',do:S=>{S.glow=[0];S.badge='+6'},fx:0,w:1300},{cap:'d_c2',do:S=>{S.glow=[0,1];S.badge=`${t('combo')} ×${num(1.25)}`},fx:1,w:2400}]},
- four:{bowl:[],ropes:[[],[],[]],steps:[{cap:'d_f1',w:1500},{cap:'d_f2',do:S=>{S.ropes.push([]);S.glow=[3];S.badge='+1'},w:2300}]}
+ four:{bowl:[],ropes:[[],[],[]],steps:[{cap:'d_f1',w:1500},{cap:'d_f2',do:S=>{S.ropes.push([]);S.glow=[3];S.badge='+1'},w:2300}]},
+ five:{bowl:[],ropes:[[],[],[],[]],steps:[{cap:'d_v1',w:1500},{cap:'d_v2',do:S=>{S.ropes.push([]);S.glow=[4];S.badge='+1'},w:2300}]}
 };
 function demoHTML(S){
   const one=b=>b.g?`<span class="gh" style="--c:${COL[b.c].g}">${b.n}</span>`:bead(b,`${S.sel===b.id?'dsel':''} ${S.pk===b.id?'pk':''}`,'',`data-d="${b.id}"`);

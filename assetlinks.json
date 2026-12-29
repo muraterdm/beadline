@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.muraterdm.beadline",
-        "sha256_cert_fingerprints": ["8B:5E:3B:24:42:01:35:96:BD:2A:6E:30:EA:63:EA:32:8D:3D:D8:1B:9A:B0:A3:D2:A3:E7:0B:D1:89:90:DD:76"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.muraterdm.beadline",
+      "sha256_cert_fingerprints": [
+        "79:F3:DA:1D:CF:4B:83:AD:F7:77:C7:1A:DE:71:64:84:07:CB:01:B7:AD:61:EC:B0:2E:88:03:E7:7E:7A:52:2F",
+        "8B:5E:3B:24:42:01:35:96:BD:2A:6E:30:EA:63:EA:32:8D:3D:D8:1B:9A:B0:A3:D2:A3:E7:0B:D1:89:90:DD:76"
+      ]
+    }
+  }
+]

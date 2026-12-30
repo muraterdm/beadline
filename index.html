@@ -86,13 +86,15 @@ h1 span{color:var(--gold)}
 <section class="bowl">
   <div class="top"><span><span data-i18n="bag">Torbada</span> <b id="bag">60</b></span><span class="nx"><span data-i18n="next">Sıradaki</span> <span id="nx"></span></span></div>
   <div class="tray" id="tray"></div>
+  <div class="peek" id="peek" hidden></div>
   <div class="stuck" id="stuck" hidden data-i18n-html="stuck"></div>
-  <div class="discard"><button id="bDis" data-act="discard"><span data-i18n="discard">Kenara at</span> · <span id="dcost"></span></button><span class="sw"><span data-i18n="swaps">Yer değiştir</span> <b id="swc">3</b></span></div>
+  <div class="discard"><button id="bDis" data-act="discard"><span data-i18n="discard">Kenara at</span> · <span id="dcost"></span></button><span class="sw"><span data-i18n="swaps">Yer değiştir</span> <b id="swc">3</b></span><span class="pouch" id="pouch" role="group" hidden></span></div>
 </section>
 
 <style>
 .strings{display:grid;gap:12px;margin-top:16px}
 .strings.many{gap:7px;margin-top:10px}.strings.many .str{padding:5px 10px 3px}.strings.many .hd{font-size:13px}.strings.many .hd .bt button{padding-top:3px;padding-bottom:3px;min-height:0}.strings.many .cord{min-height:46px}.strings.many .cord .bd{--s:min(36px,calc((100vw - 110px) / 7))}
+.strings.many .hd{flex-wrap:nowrap}.strings.many .hd>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strings.many .ttag{font-size:11px;padding:0 5px}
 .str{position:relative;background:linear-gradient(#174556,#0f3241);border-radius:18px;padding:10px 12px 8px;box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 0 0 2px transparent;transition:box-shadow .15s}
 .str.fit{box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 0 0 2px var(--ok)}
 .str.nofit{opacity:.72}
@@ -202,6 +204,44 @@ details li{margin:6px 0}details b{color:var(--ink)}
 .banner small{display:block;font-size:20px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @keyframes banner{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}18%{transform:translate(-50%,-50%) scale(1.12);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
 .str.burst{animation:burst .5s ease-out}
+.bd .nm{position:relative;z-index:1}
+.bd.ice::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(220,245,255,.75),rgba(150,210,240,.25) 55%,rgba(255,255,255,.6));box-shadow:inset 0 0 0 2px rgba(225,248,255,.9);pointer-events:none}
+.bd .fuse{position:absolute;top:-20%;right:20%;width:7%;height:24%;background:#c9a26b;border-radius:2px;transform:rotate(25deg)}
+.bd .fuse::after{content:"";position:absolute;top:-55%;left:-120%;width:340%;height:60%;border-radius:50%;background:radial-gradient(circle,#fff6c2,#ffb347 55%,rgba(255,120,40,0))}
+.bd .bt2{position:absolute;right:-8%;bottom:-8%;width:46%;height:52%;border-radius:50%;background:#c8392b;color:#fff;font-size:max(10px,calc(var(--s)*.24));display:flex;align-items:center;justify-content:center;text-shadow:none;z-index:2;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.bd.bomb.hot .bt2{animation:wait .5s infinite}
+.bd.cham{outline:2px dashed rgba(255,255,255,.75);outline-offset:2px}
+.bd.lk{filter:saturate(.3) brightness(.8)}
+.bd.tw{width:calc(var(--s)*1.8);border-radius:999px;gap:calc(var(--s)*.18)}
+.bd.tw .sep{position:relative;z-index:1;width:2px;height:55%;background:rgba(255,255,255,.6)}
+.tray button.lk{cursor:not-allowed}
+.str.t-sgold,.str.t-rev,.str.t-mix,.str.t-knot,.str.t-timed{outline:2px solid var(--tc);outline-offset:-2px}
+.t-sgold{--tc:#f2c14e}.t-rev{--tc:#8fdcff}.t-mix{--tc:#c8b5ff}.t-knot{--tc:#ff9f5a}.t-timed{--tc:#ff8f8f}
+.ttag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px;color:#2a1a00;background:var(--tc);margin-right:4px}
+.t-sgold .rope{background:repeating-linear-gradient(-58deg,#ffe9a8 0 2.5px,#d29b2e 2.5px 4.5px,#fff1c4 4.5px 6px,#b07818 6px 8px)}
+.str.frz{background:linear-gradient(rgba(168,226,255,.22),rgba(168,226,255,.06)),linear-gradient(#174556,#0f3241)}
+.str.frz .hd .fz{color:#c8eeff;font-weight:600}
+.hd .tl{color:#ffb0a8;font-weight:600}
+.knot{position:relative;width:14px;height:26px;border-radius:7px;background:radial-gradient(circle at 40% 35%,#f0cf96,#8a5a2a);flex:none;margin:0 7px;box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.pouch{display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.25);border:1px solid rgba(255,156,196,.45);border-radius:12px;padding:3px 5px}
+.pouch[hidden],.peek[hidden]{display:none}
+.pouch button{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:#123a4a;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.pouch button.on{outline:3px solid #ff9cc4;outline-offset:1px}
+.pouch button:disabled{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.18)}
+.pouch svg,.chest svg{width:24px;height:24px}
+.peek{position:relative;display:flex;gap:4px;justify-content:center;align-items:center;margin-top:10px;font-size:13px;color:#f2dcc0}
+.peek .bd{--s:28px}
+.card .chest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.card .chest button{margin:0;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;padding:8px 4px}
+.card .chest small{font-size:12px;font-weight:500;color:#cfe3ea;line-height:1.2}
+.card .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.card .pal button{margin:0;min-height:64px;border:3px solid rgba(0,0,0,.15)}
+.card .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;max-height:46vh;overflow:auto}
+.card .mgrid button{margin:0;min-height:44px;background:#0f3446;padding:2px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.card .mgrid .bd{--s:30px}
+.ditem{display:flex;justify-content:center;margin:4px 0 6px}.ditem svg{width:56px;height:56px}
+.drope.t-sgold,.drope.t-rev,.drope.t-mix,.drope.t-knot,.drope.t-timed{outline:2px solid var(--tc);border-radius:12px;outline-offset:2px}
+
 @keyframes burst{30%{transform:scale(1.03);box-shadow:inset 0 0 0 2px #ffe08a,0 0 26px rgba(255,214,102,.6)}}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -213,7 +253,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const L10N={
 tr:{level:'Seviye',target:'hedef',points:'puan',bag:'Torbada',next:'Sıradaki',discard:'Kenara at',swaps:'Yer değiştir',rules:'Kurallar',sec:'sn',free:'ücretsiz',dec:',',
 stuck:'Hiçbir boncuk iplere uymuyor. Kenara atmak şimdi ücretsiz, sıradaki boncuk uyacak. İstersen bir ipi <b>Çöz</b>.',
-rulesList:'<li>Kaseden bir boncuğa, sonra bir ipe dokun.</li><li>İp ya <b>seri</b> (aynı renk, 1–7 arası farklı sayılar) ya da <b>grup</b> (aynı sayı, farklı renkler, en fazla 4) olur. Boncuk sayısının yerine oturur; eksik sayılar <b>boş yuva</b> olarak bekler.</li><li>İpe uymayan boncuk takılamaz, dolu ipe boncuk eklenemez. Uymayan boncuğu <b>kenara at</b> (süre cezası). Hiçbir boncuk uymazsa kenara atmak ücretsizdir. <b>Çöz</b> bir ipi boşaltır (süre cezası).</li><li>Boşluksuz ve en az 3 boncuklu ipi <b>Bitir</b>. 4\'lü grup ×2, 1\'den 7\'ye tam seri +50.</li><li>Yeni özellikler seviye atladıkça açılır: nazar boncuğu (2), altın boncuk (3), kum saati (4), yer değiştirme (5), kombo (6), dördüncü ip (7), beşinci ip (11).</li>',
+rulesList:'<li>Kaseden bir boncuğa, sonra bir ipe dokun.</li><li>İp ya <b>seri</b> (aynı renk, 1–7 arası farklı sayılar) ya da <b>grup</b> (aynı sayı, farklı renkler, en fazla 4) olur. Boncuk sayısının yerine oturur; eksik sayılar <b>boş yuva</b> olarak bekler.</li><li>İpe uymayan boncuk takılamaz, dolu ipe boncuk eklenemez. Uymayan boncuğu <b>kenara at</b> (süre cezası). Hiçbir boncuk uymazsa kenara atmak ücretsizdir. <b>Çöz</b> bir ipi boşaltır (süre cezası).</li><li>Boşluksuz ve en az 3 boncuklu ipi <b>Bitir</b>. 4\'lü grup ×2, 1\'den 7\'ye tam seri +50.</li><li>Yeni özellikler seviye atladıkça açılır: nazar boncuğu (2), altın boncuk (3), kum saati (4), yer değiştirme (5), kombo (6), dördüncü ip (7), beşinci ip (11).</li><li>12. seviyeden sonra her seviyede bir yenilik gelir: yeni boncuklar (buzlu, bomba, bukalemun, kilitli, ikiz), özel ipler (altın, ters, renkli, düğümlü, saatli) ve seviye sonu sandığından çıkan tılsımlar.</li>',
 colors:['kırmızı','mavi','siyah','sarı'],emptyStr:'boş ip',runOrSet:'seri ya da grup',runFull:'seri dolu',setFull:'grup dolu',run:'seri',wild:'joker',waiting:'{w} bekleniyor',setOf:"{n}'ler grubu",
 eyeAria:'nazar boncuğu, joker',goldAria:', altın',timeAria:', kum saati',beadAria:'boncuk',ghostAria:'{v} bekleniyor',
 strN:'{i}. ip',undo:'Çöz',undoAria:'{i}. ipi çöz',finish:'Bitir',ph:'boncuk dizmek için dokun',combo:'Kombo',
@@ -234,10 +274,33 @@ f_gold_t:'Altın boncuk',f_gold_d:'Altın boncuğun takıldığı ipin bütün p
 f_time_t:'Kum saati boncuğu',f_time_d:'Üzerinde kum saati olan boncuğu ipe dizince süreye 8 saniye eklenir.',d_t1:'Kum saatli boncuk kasede.',d_t2:'İpe dizince +8 saniye!',
 f_swap_t:'Yer değiştirme',f_swap_d:'Her seviyede 3 hakkın var. İpteki bir boncuğa dokun, sonra kasedeki bir boncuğa, başka bir ipteki boncuğa ya da başka bir ipe dokun.',d_s1:'İpteki 6\'ya dokun: havaya kalkar.',d_s2:'Kasedeki mavi 5\'e dokun: yer değiştirirler.',d_s3:'Artık bir 5\'ler grubu oldu.',
 f_combo_t:'Kombo',f_combo_d:'7 saniye içinde peş peşe ip bitirirsen çarpan büyür: ×1,25, ×1,5 … en fazla ×2.',d_c1:'Bir ipi bitir…',d_c2:'…hemen ardından diğerini: kombo!',
-f_four_t:'Dördüncü ip',f_four_d:'Masada artık 4 ip var. Daha çok seçenek, daha yüksek hedefler.',d_f1:'3 ip…',d_f2:'…artık 4 ip!',f_five_t:'Beşinci ip',f_five_d:'Masaya 5. ip geldi! Hedefler zorlaşırken daha çok per kurarak yetişebilirsin.',d_v1:'4 ip…',d_v2:'…artık 5 ip!'},
+f_four_t:'Dördüncü ip',f_four_d:'Masada artık 4 ip var. Daha çok seçenek, daha yüksek hedefler.',d_f1:'3 ip…',d_f2:'…artık 4 ip!',f_five_t:'Beşinci ip',f_five_d:'Masaya 5. ip geldi! Hedefler zorlaşırken daha çok per kurarak yetişebilirsin.',d_v1:'4 ip…',d_v2:'…artık 5 ip!',st_sgold:'Altın ip',st_rev:'Ters ip',st_mix:'Renkli ip',st_knot:'Düğümlü ip',st_timed:'Saatli ip',
+mixedC:'karışık renk',frozenN:'donuk · {n} hamle',tLeft:'{n} sn',frozenMsg:'Bu ip donuk, diğer iplere boncuk dizdikçe buz erir.',knotNeed:'Düğümün iki yanında da tamam bir seri ya da grup olmalı (en az 2 boncuk).',
+iceAria:', buzlu',bombAria:', bomba, {n} saniye',chamAria:', bukalemun',lockAria:', kilitli',twinAria:', ikiz',
+boom:'Bomba patladı! −5 saniye.',bombSaved:'Bomba kurtarıldı: +20 puan!',locked:'Bu boncuk kilitli: önce kasedeki başka bir boncuğu kullan.',unlocked:'Kilit açıldı!',iceMsg:'Buzlu boncuk: bu ip 2 hamle donuk.',thawed:'Buz eridi!',timedOut:'{i}. ipin süresi doldu, boncuklar torbaya döndü.',
+pouch:'Tılsım kesesi',emptySlot:'Boş yuva',cancel:'Vazgeç',
+it_mag_t:'Büyüteç',it_magnet_t:'Mıknatıs',it_cut_t:'Makas',it_brush_t:'Fırça',it_shield_t:'Kalkan',
+it_mag_s:'Sıradaki 5 boncuk',it_magnet_s:'Torbadan boncuk çek',it_cut_s:'İpten boncuk kes',it_brush_s:'Boncuğu boya',it_shield_s:'Bomba ve buzu durdur',
+it_mag_u:'Büyüteç: sıradaki 5 boncuk birkaç saniye görünüyor.',it_magnet_p:'Torbadan istediğin boncuğu seç. Seçili kase boncuğunun yerine geçer.',it_magnet_u:'Mıknatıs boncuğu kaseye çekti!',it_cut_h:'Makas: ipte kesmek istediğin boncuğa dokun.',it_cut_u:'Boncuk kesildi, sıradaki boncuk o oldu.',it_brush_h:'Fırça için önce kaseden bir boncuk seç.',it_brush_p:'Seçili boncuğu hangi renge boyayalım?',it_brush_u:'Boncuk boyandı!',it_shield_u:'Kalkan: bombalar söndü, buzlar eridi.',it_shield_no:'Şu an söndürülecek bomba ya da donuk ip yok.',it_empty:'Torba boş.',
+chestTitle:'Sandık açıldı! Bir tılsım seç:',chestFull:'Kesen dolu. Yeni tılsım için hangisini bırakıyorsun?',chestGot:'{x} kesene eklendi.',chestSkip:'Yeni tılsımı alma',
+f_pouch_t:'Tılsım kesesi',f_pouch_d:'Her seviye sonunda sandık açılır ve bir tılsım seçersin. Kesende 3 yuva var; tılsımlar seviyeden seviyeye taşınır, oyunda bir kez kullanılır. İlk tılsım Büyüteç: sıradaki 5 boncuğu gösterir.',d_pu1:'Seviye bitince sandıktan bir tılsım seç…',d_pu2:'…oyunda kese yuvasına dokunup kullan.',
+f_ice_t:'Buzlu boncuk',f_ice_d:'Dizildiği ip 2 hamle donar: o sürede bitirilemez. Başka boncuklar dizdikçe buz erir.',d_ice1:'Buzlu mavi 4 kasede.',d_ice2:'İpe dizince ip donar, 2 hamle bekle.',
+f_sgold_t:'Altın ip',f_sgold_d:'Seviye başında iplerden biri altın ipe dönüşebilir. Altın ipi bitirirsen puanı iki katı sayılır.',d_sg1:'Altın ipte bir seri kur…',d_sg2:'…bitirince puan ikiye katlanır!',
+f_bomb_t:'Bomba boncuk',f_bomb_d:'Kaseye geldiği anda 8 saniyelik geri sayım başlar. Zamanında bir ipe dizersen +20 puan, dizemezsen patlar ve süreden 5 saniye gider.',d_bomb1:'Bomba kasede, geri sayım başladı!',d_bomb2:'Zamanında dizersen +20 puan.',
+f_magnet_t:'Mıknatıs tılsımı',f_magnet_d:'Sandıktan artık Mıknatıs da çıkabilir. Kullanınca torbadaki istediğin boncuğu seçip kaseye çekersin.',d_mg1:'Mıknatıs: torbadan istediğin boncuğu çek.',
+f_cham_t:'Bukalemun boncuk',f_cham_d:'Kasede beklerken rengi her 3 saniyede değişir. İstediğin renge döndüğü an diz; ipe girince rengi sabitlenir.',d_cham1:'Bukalemun boncuğun rengi değişiyor…',d_cham2:'…kırmızı olduğu an ipe diz!',
+f_rev_t:'Ters ip',f_rev_d:'Bu ipte seri büyükten küçüğe dizilir: her yeni boncuk öncekilerden küçük olmalı. Gruplar normal kurulur. Seri bitince +25.',d_rev1:'Ters ip: 7, 6… sırada 5 var.',d_rev2:'Büyükten küçüğe tamam: +25 bonus!',
+f_lock_t:'Kilitli boncuk',f_lock_d:'Kasede kilitli gelir, seçilemez. Kasedeki başka bir boncuğu kullanınca kilidi açılır.',d_lock1:'Sarı 6 kilitli.',d_lock2:'Başka bir boncuğu kullan: kilit açıldı!',
+f_mix_t:'Renkli ip',f_mix_d:'Bu ipte seri kurarken renkler karışık olabilir: 2-3-4 farklı renklerde de olur.',d_mix1:'Kırmızı 2, mavi 3…',d_mix2:'…sarı 4 de uyar. Renkli seri!',
+f_cut_t:'Makas tılsımı',f_cut_d:'Sandıktan artık Makas da çıkabilir. Kullanınca ipteki istediğin boncuğu kesersin; kestiğin boncuk sıradaki olur.',d_cut1:'Makas: ipten bir boncuğu geri al.',
+f_twin_t:'İkiz boncuk',f_twin_d:'Tek boncukta iki ardışık sayı var. Seride iki yuvayı birden doldurur; grupta kullanılamaz.',d_tw1:'İkiz 3·4 kasede, ipte iki boşluk var.',d_tw2:'Tek hamlede iki yuva doldu!',
+f_knot_t:'Düğümlü ip',f_knot_d:'Ortada düğüm var. İki yarı ayrı ayrı seri ya da grup olur (her yarıda 2–4 boncuk). İki yarı da tamamsa ipi bitir: puan ×1,5.',d_kn1:'Solda seri, sağda grup.',d_kn2:'İki yarı tamam: puan ×1,5!',
+f_brush_t:'Fırça tılsımı',f_brush_d:'Sandıktan artık Fırça da çıkabilir. Kasede seçtiğin boncuğu istediğin renge boyar.',d_br1:'Fırça: boncuğun rengini değiştir.',
+f_timed_t:'Saatli ip',f_timed_d:'İlk boncuğu dizdiğin an 25 saniyelik süre başlar. Bitirirsen +40, bitiremezsen ip çözülür ve boncuklar torbaya döner.',d_tm1:'Saatli ip: süre işliyor…',d_tm2:'Zamanında bitti: +40!',
+f_shield_t:'Kalkan tılsımı',f_shield_d:'Sandıktan artık Kalkan da çıkabilir. Kasedeki bombaları söndürür, donuk iplerin buzunu eritir.',d_sh1:'Kalkan: bombayı söndür, buzu erit.'},
 en:{level:'Level',target:'target',points:'points',bag:'In bag',next:'Next',discard:'Discard',swaps:'Swaps',rules:'How to play',sec:'s',free:'free',dec:'.',
 stuck:'No bead fits any string. Discarding is free now and the next bead will fit. Or <b>Untie</b> a string.',
-rulesList:'<li>Tap a bead in the bowl, then tap a string.</li><li>A string is either a <b>run</b> (one color, different numbers 1–7) or a <b>set</b> (one number, different colors, up to 4). Each bead snaps to its number\'s spot; missing numbers wait as <b>empty slots</b>.</li><li>A bead that doesn\'t fit can\'t be added, and a full string takes no more. <b>Discard</b> a bead that fits nowhere (time penalty); it\'s free when nothing fits. <b>Untie</b> empties a string (time penalty).</li><li><b>Finish</b> a string with no gaps and at least 3 beads. A set of 4 scores ×2, a full 1–7 run +50.</li><li>New features unlock as you level up: evil eye bead (2), gold bead (3), hourglass (4), swaps (5), combo (6), a fourth string (7), a fifth string (11).</li>',
+rulesList:'<li>Tap a bead in the bowl, then tap a string.</li><li>A string is either a <b>run</b> (one color, different numbers 1–7) or a <b>set</b> (one number, different colors, up to 4). Each bead snaps to its number\'s spot; missing numbers wait as <b>empty slots</b>.</li><li>A bead that doesn\'t fit can\'t be added, and a full string takes no more. <b>Discard</b> a bead that fits nowhere (time penalty); it\'s free when nothing fits. <b>Untie</b> empties a string (time penalty).</li><li><b>Finish</b> a string with no gaps and at least 3 beads. A set of 4 scores ×2, a full 1–7 run +50.</li><li>New features unlock as you level up: evil eye bead (2), gold bead (3), hourglass (4), swaps (5), combo (6), a fourth string (7), a fifth string (11).</li><li>From level 12 on, every level brings something new: new beads (frozen, bomb, chameleon, locked, twin), special strings (gold, reverse, rainbow, knotted, timed) and charms from the end-of-level chest.</li>',
 colors:['red','blue','black','yellow'],emptyStr:'empty string',runOrSet:'run or set',runFull:'run complete',setFull:'set complete',run:'run',wild:'wild',waiting:'waiting for {w}',setOf:'set of {n}s',
 eyeAria:'evil eye bead, wild',goldAria:', gold',timeAria:', hourglass',beadAria:'bead',ghostAria:'waiting for {v}',
 strN:'String {i}',undo:'Untie',undoAria:'Untie string {i}',finish:'Finish',ph:'tap to string a bead',combo:'Combo',
@@ -258,7 +321,30 @@ f_gold_t:'Gold bead',f_gold_d:'The whole string that holds a gold bead scores do
 f_time_t:'Hourglass bead',f_time_d:'String a bead with an hourglass on it to add 8 seconds to the clock.',d_t1:'An hourglass bead is in the bowl.',d_t2:'String it for +8 seconds!',
 f_swap_t:'Swaps',f_swap_d:'You get 3 per level. Tap a bead on a string, then a bead in the bowl, a bead on another string, or another string.',d_s1:'Tap the 6 on the string: it lifts up.',d_s2:'Tap the blue 5 in the bowl: they swap places.',d_s3:'Now it is a set of 5s.',
 f_combo_t:'Combo',f_combo_d:'Finish strings within 7 seconds of each other to grow a multiplier: ×1.25, ×1.5 … up to ×2.',d_c1:'Finish one string…',d_c2:'…then the next one right away: combo!',
-f_four_t:'Fourth string',f_four_d:'There are now 4 strings on the table. More options, higher targets.',d_f1:'3 strings…',d_f2:'…now 4 strings!',f_five_t:'Fifth string',f_five_d:'A 5th string joins the table! Build more strings to keep up with rising targets.',d_v1:'4 strings…',d_v2:'…now 5 strings!'}
+f_four_t:'Fourth string',f_four_d:'There are now 4 strings on the table. More options, higher targets.',d_f1:'3 strings…',d_f2:'…now 4 strings!',f_five_t:'Fifth string',f_five_d:'A 5th string joins the table! Build more strings to keep up with rising targets.',d_v1:'4 strings…',d_v2:'…now 5 strings!',st_sgold:'Gold string',st_rev:'Reverse',st_mix:'Rainbow',st_knot:'Knotted',st_timed:'Timed',
+mixedC:'mixed colors',frozenN:'frozen · {n} moves',tLeft:'{n} s',frozenMsg:'This string is frozen. The ice melts as you string beads elsewhere.',knotNeed:'Both sides of the knot need a complete run or set (at least 2 beads).',
+iceAria:', frozen',bombAria:', bomb, {n} seconds',chamAria:', chameleon',lockAria:', locked',twinAria:', twin',
+boom:'The bomb went off! −5 seconds.',bombSaved:'Bomb defused: +20 points!',locked:'This bead is locked: use another bead from the bowl first.',unlocked:'Unlocked!',iceMsg:'Frozen bead: this string is frozen for 2 moves.',thawed:'The ice melted!',timedOut:'String {i} ran out of time, its beads went back to the bag.',
+pouch:'Charm pouch',emptySlot:'Empty slot',cancel:'Cancel',
+it_mag_t:'Magnifier',it_magnet_t:'Magnet',it_cut_t:'Scissors',it_brush_t:'Brush',it_shield_t:'Shield',
+it_mag_s:'See the next 5 beads',it_magnet_s:'Pull a bead from the bag',it_cut_s:'Cut a bead off a string',it_brush_s:'Paint a bead',it_shield_s:'Stop bombs and ice',
+it_mag_u:'Magnifier: the next 5 beads are shown for a few seconds.',it_magnet_p:'Pick any bead in the bag. It replaces the selected bowl bead.',it_magnet_u:'The magnet pulled the bead into the bowl!',it_cut_h:'Scissors: tap the bead on a string you want to cut.',it_cut_u:'Bead cut off. It is now the next bead.',it_brush_h:'Pick a bead in the bowl first, then use the brush.',it_brush_p:'Which color should the selected bead be?',it_brush_u:'Bead painted!',it_shield_u:'Shield: bombs defused, ice melted.',it_shield_no:'There is no bomb or frozen string right now.',it_empty:'The bag is empty.',
+chestTitle:'Chest opened! Pick a charm:',chestFull:'Your pouch is full. Which charm do you drop for the new one?',chestGot:'{x} added to your pouch.',chestSkip:"Don't take the new charm",
+f_pouch_t:'Charm pouch',f_pouch_d:'A chest opens at the end of every level and you pick one charm. The pouch has 3 slots; charms carry over between levels and work once. Your first charm is the Magnifier: it shows the next 5 beads.',d_pu1:'When a level ends, pick a charm from the chest…',d_pu2:'…then tap its pouch slot during play.',
+f_ice_t:'Frozen bead',f_ice_d:'The string it joins freezes for 2 moves and can’t be finished. The ice melts as you string other beads.',d_ice1:'A frozen blue 4 is in the bowl.',d_ice2:'String it and the string freezes: wait 2 moves.',
+f_sgold_t:'Gold string',f_sgold_d:'At the start of a level one string may turn gold. Finish it and it scores double.',d_sg1:'Build a run on the gold string…',d_sg2:'…and the score doubles!',
+f_bomb_t:'Bomb bead',f_bomb_d:'An 8-second countdown starts the moment it reaches the bowl. String it in time for +20 points, or it goes off and takes 5 seconds.',d_bomb1:'A bomb is in the bowl: the countdown is on!',d_bomb2:'String it in time for +20.',
+f_magnet_t:'Magnet charm',f_magnet_d:'The chest can now hold a Magnet. Use it to pick any bead in the bag and pull it into the bowl.',d_mg1:'Magnet: pull the bead you want from the bag.',
+f_cham_t:'Chameleon bead',f_cham_d:'While it waits in the bowl its color changes every 3 seconds. String it the moment it shows the color you need; then it keeps that color.',d_cham1:'The chameleon bead keeps changing color…',d_cham2:'…string it the moment it turns red!',
+f_rev_t:'Reverse string',f_rev_d:'Runs on this string go from high to low: each new bead must be lower than the ones before. Sets work as usual. A finished run adds +25.',d_rev1:'Reverse string: 7, 6… next is 5.',d_rev2:'High to low, done: +25 bonus!',
+f_lock_t:'Locked bead',f_lock_d:'It arrives locked and can’t be picked. Use another bead from the bowl and it unlocks.',d_lock1:'The yellow 6 is locked.',d_lock2:'Use another bead: unlocked!',
+f_mix_t:'Rainbow string',f_mix_d:'Runs on this string can mix colors: 2-3-4 in different colors works too.',d_mix1:'Red 2, blue 3…',d_mix2:'…a yellow 4 fits too. Rainbow run!',
+f_cut_t:'Scissors charm',f_cut_d:'The chest can now hold Scissors. Use them to cut any bead off a string; it becomes your next bead.',d_cut1:'Scissors: take a bead back off a string.',
+f_twin_t:'Twin bead',f_twin_d:'One bead, two numbers in a row. In a run it fills two slots at once; it can’t go in a set.',d_tw1:'A twin 3·4 is in the bowl and the string has two gaps.',d_tw2:'Two slots filled in one move!',
+f_knot_t:'Knotted string',f_knot_d:'There is a knot in the middle. Each side is its own run or set (2–4 beads per side). When both sides are complete, finish it for ×1.5.',d_kn1:'A run on the left, a set on the right.',d_kn2:'Both sides complete: ×1.5!',
+f_brush_t:'Brush charm',f_brush_d:'The chest can now hold a Brush. It paints the bowl bead you picked any color you like.',d_br1:'Brush: change a bead’s color.',
+f_timed_t:'Timed string',f_timed_d:'A 25-second clock starts when you string its first bead. Finish it for +40, or it unties and the beads go back to the bag.',d_tm1:'Timed string: the clock is ticking…',d_tm2:'Finished in time: +40!',
+f_shield_t:'Shield charm',f_shield_d:'The chest can now hold a Shield. It defuses the bombs in your bowl and melts frozen strings.',d_sh1:'Shield: defuse bombs, melt ice.'}
 };
 const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 let LANG=st('beadlineLang'),langSaved=!!LANG;
@@ -275,7 +361,15 @@ const DIFFS={easy:{time:150,tm:.8,disc:2,untie:3,combo:9000,rank:.7},normal:{tim
 const D=()=>DIFFS[G.diff]||DIFFS.normal;
 const tgt=lv=>Math.round((101+Math.min(lv-1,9)*60+Math.max(0,lv-10)*40)*D().tm);
 let lastDiff=null;
-const FEATS=[{lv:2,key:'joker'},{lv:3,key:'gold'},{lv:4,key:'time'},{lv:5,key:'swap'},{lv:6,key:'combo'},{lv:7,key:'four'},{lv:11,key:'five'}];
+const FEATS=[{lv:2,key:'joker'},{lv:3,key:'gold'},{lv:4,key:'time'},{lv:5,key:'swap'},{lv:6,key:'combo'},{lv:7,key:'four'},{lv:11,key:'five'},{lv:12,key:'pouch'},{lv:13,key:'ice'},{lv:14,key:'sgold'},{lv:15,key:'bomb'},{lv:16,key:'magnet'},{lv:17,key:'cham'},{lv:18,key:'rev'},{lv:20,key:'lock'},{lv:21,key:'mix'},{lv:22,key:'cut'},{lv:23,key:'twin'},{lv:24,key:'knot'},{lv:26,key:'brush'},{lv:27,key:'timed'},{lv:29,key:'shield'}];
+const STYPES=['sgold','rev','mix','knot','timed'];
+const ITEMS=[{k:'mag',f:'pouch'},{k:'magnet',f:'magnet'},{k:'cut',f:'cut'},{k:'brush',f:'brush'},{k:'shield',f:'shield'}];
+const ITEM_IC={
+ mag:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>',
+ magnet:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ff8f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v9a6 6 0 0 0 12 0V3h-4v9a2 2 0 0 1-4 0V3z"/></svg>',
+ cut:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8fdcff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L18 3M16 16L6 3"/></svg>',
+ brush:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7be0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 21c0-2 1-3 2-3"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#c8b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>'};
 const has=(k,lv)=>FEATS.some(f=>f.key===k&&(lv??G.level)>=f.lv);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let G={},uid=0,timer=null,muted=st('boncukMute')==='1',AC=null,lastSave=0;
@@ -295,57 +389,87 @@ function newBag(){
   if(has('gold'))b[0].gold=b[1].gold=true;
   if(has('time'))b[2].time=b[3].time=b[4].time=true;
   if(has('joker'))b.push({id:uid++,j:true},{id:uid++,j:true},{id:uid++,j:true});
+  const pool=b.filter(x=>!x.gold&&!x.time&&!x.j);let pi=0;const mark=(n,f)=>{for(let k=0;k<n&&pi<pool.length;k++)f(pool[pi++])};
+  if(has('ice'))mark(3,x=>x.ice=true);
+  if(has('bomb'))mark(3,x=>x.bomb=8);
+  if(has('cham'))mark(3,x=>x.cham=true);
+  if(has('lock'))mark(3,x=>x.lk=true);
+  if(has('twin'))mark(3,x=>{x.tw=true;if(x.n>MAXN-1)x.n=MAXN-1});
   return shuffle(b);
 }
 function take(){if(!G.bag.length)G.bag=newBag();const b=G.bag.pop();b.fresh=true;return b}
 
-function modes(s){
+const nums=b=>b.tw?[b.n,b.n+1]:[b.n];
+function modes(s,ty){
   const R=s.filter(b=>!b.j),jk=s.filter(b=>b.j),out=[];
-  const cs=new Set(R.map(b=>b.c)),ns=new Set(R.map(b=>b.n));
-  if(cs.size<=1&&ns.size===R.length&&s.length<=MAXN){
+  const all=R.flatMap(nums),cs=new Set(R.map(b=>b.c)),ns=new Set(all);
+  let revOk=true;
+  if(ty==='rev'){let lo=99;for(const b of R){const v=nums(b);if(Math.max(...v)>=lo){revOk=false;break}lo=Math.min(...v)}}
+  if((cs.size<=1||ty==='mix')&&ns.size===all.length&&all.length+jk.length<=MAXN&&revOk){
     let slots=[];
     if(!R.length){const lo=MAXN-jk.length+1;slots=jk.map((b,k)=>({b,v:lo+k}))}
     else{
-      const byN={};R.forEach(b=>byN[b.n]=b);
+      const byN={};R.forEach(b=>nums(b).forEach(v=>byN[v]=b));
       let lo=Math.min(...ns),hi=Math.max(...ns),ji=0;
       for(let v=lo;v<=hi;v++){if(byN[v])slots.push({b:byN[v],v});else if(ji<jk.length)slots.push({b:jk[ji++],v});else slots.push({v,ghost:true})}
       while(ji<jk.length){if(hi<MAXN){hi++;slots.push({b:jk[ji++],v:hi})}else{lo--;slots.unshift({b:jk[ji++],v:lo})}}
     }
     const fill=slots.filter(x=>!x.ghost);
-    out.push({kind:'seri',slots,gaps:slots.length-fill.length,len:fill.length,sum:fill.reduce((a,x)=>a+x.v,0),c:R.length?R[0].c:null,full:fill.length===MAXN});
+    out.push({kind:'seri',slots,gaps:slots.length-fill.length,len:fill.length,sum:fill.reduce((a,x)=>a+x.v,0),c:cs.size===1?R[0].c:null,mixed:cs.size>1,full:fill.length===MAXN});
   }
-  if(ns.size<=1&&cs.size===R.length&&s.length<=4){
+  if(!R.some(b=>b.tw)&&ns.size<=1&&cs.size===R.length&&s.length<=4){
     const n=R.length?R[0].n:MAXN;
     out.push({kind:'grup',slots:s.map(b=>({b,v:n})),gaps:0,len:s.length,sum:n*s.length,n,full:s.length===4});
   }
   return out;
 }
-const fits=s=>!s.length||modes(s).length>0;
-const isFull=s=>{const ms=modes(s);return ms.length>0&&ms.every(m=>m.full)};
-function bestMode(s){
+const TY=i=>(G.stypes&&G.stypes[i])||null;
+const halves=s=>[s.filter(b=>!b.h),s.filter(b=>b.h)];
+const fitsH=h=>h.length<=4&&(!h.length||modes(h).length>0);
+function fitsT(s,i){return TY(i)==='knot'?halves(s).every(fitsH):(!s.length||modes(s,TY(i)).length>0)}
+function isFullT(s,i){if(TY(i)==='knot')return halves(s).every(h=>h.length>=4);const ms=modes(s,TY(i));return ms.length>0&&ms.every(m=>m.full)}
+function pushB(arr,i,b){if(TY(i)==='knot'){const L=arr.filter(x=>!x.h);b.h=fitsH([...L,b])?0:1}arr.push(b)}
+function scoreMode(s,ty,minL){
   const gm=s.some(b=>b.gold)?2:1;let r=null;
-  for(const m of modes(s)){
-    if(m.gaps||m.len<3)continue;
+  for(const m of modes(s,ty)){
+    if(m.gaps||m.len<minL)continue;
     const L=m.len,p=(Math.round(m.sum*(1+.5*(L-3))*(m.kind==='grup'&&L===4?2:1))+(m.kind==='seri'&&L===MAXN?50:0))*gm;
     if(!r||p>r.p)r={...m,p,gold:gm>1};
   }
   return r;
 }
-function label(s){
+function bestModeT(s,i){
+  const ty=TY(i);
+  if(ty==='knot'){const [a,b]=halves(s),x=scoreMode(a,null,2),y=scoreMode(b,null,2);if(!x||!y)return null;const hp=h=>h.sum*(1+.5*(h.len-2))*(h.gold?2:1);return {kind:'knot',p:Math.round((hp(x)+hp(y))*1.5),len:s.length,gold:x.gold||y.gold,sum:x.sum+y.sum}}
+  const m=scoreMode(s,ty,3);if(!m)return null;
+  if(ty==='sgold'){m.p*=2;m.gold=true}
+  if(ty==='rev'&&m.kind==='seri')m.p+=25;
+  if(ty==='timed')m.p+=40;
+  return m;
+}
+function labelOne(s,ty){
   if(!s.length)return t('emptyStr');
-  const ms=modes(s);
+  const ms=modes(s,ty);
   if(ms.length>1)return t('runOrSet');
-  const m=ms[0];
+  const m=ms[0];if(!m)return '';
   if(m.full)return m.kind==='seri'?t('runFull'):t('setFull');
-  if(m.kind==='seri'){const w=m.slots.filter(x=>x.ghost).map(x=>x.v);return `${t('run')} · ${m.c===null?t('wild'):cname(m.c)}${w.length?` · ${t('waiting',{w:w.join(', ')})}`:''}`}
+  if(m.kind==='seri'){const w=m.slots.filter(x=>x.ghost).map(x=>x.v);return `${t('run')} · ${m.mixed?t('mixedC'):m.c===null?t('wild'):cname(m.c)}${w.length?` · ${t('waiting',{w:w.join(', ')})}`:''}`}
   return t('setOf',{n:m.n});
 }
+function label(s,i){const ty=TY(i);if(ty==='knot'&&s.length){const [a,b]=halves(s);return `${a.length?labelOne(a):'–'} | ${b.length?labelOne(b):'–'}`}return labelOne(s,ty)}
 
 const ICON_GOLD='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 6.1 6.4.5-4.9 4.2 1.5 6.4L10 14.8 4.4 18.2l1.5-6.4L1 7.6l6.4-.5z" fill="#ffd34d" stroke="#8a5a00" stroke-width="1"/></svg>';
 const ICON_TIME='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff6dd" stroke="#6b4a12" stroke-width="1.2"/><path d="M6.5 4.5h7M6.5 15.5h7M7.2 4.5c0 3.5 5.6 3.5 5.6 5.5s-5.6 2-5.6 5.5M12.8 4.5c0 3.5-5.6 3.5-5.6 5.5s5.6 2 5.6 5.5" fill="none" stroke="#6b4a12" stroke-width="1.3" stroke-linecap="round"/></svg>';
+const ICON_CHAM='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#f6efe1" stroke="#12303d" stroke-width="1.2"/><path d="M5 9a5 5 0 0 1 9-2l1 1M15 11a5 5 0 0 1-9 2l-1-1M15 5v3h-3M5 15v-3h3" fill="none" stroke="#12303d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_LOCK='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#f2c14e" stroke="#6b4a12" stroke-width="1.2"/><rect x="6" y="9" width="8" height="6" rx="1.2" fill="none" stroke="#3a2600" stroke-width="1.6"/><path d="M7.5 9V7.5a2.5 2.5 0 0 1 5 0V9" fill="none" stroke="#3a2600" stroke-width="1.6"/></svg>';
+const ICON_ICE='<svg class="ic" viewBox="0 0 20 20" aria-hidden="true" style="z-index:2"><circle cx="10" cy="10" r="9" fill="#e8f8ff" stroke="#2a7fb8" stroke-width="1.2"/><path d="M10 4v12M5 7l10 6M15 7L5 13" fill="none" stroke="#2a7fb8" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function bead(b,cls='',sty='',attr=''){
+  if(b.kn)return '<i class="knot" aria-hidden="true"></i>';
   if(b.j)return `<span class="bd j ${cls}" style="${sty}" ${attr} role="img" aria-label="${t('eyeAria')}"></span>`;
-  return `<span class="bd ${b.gold?'g':''} ${cls}" style="--c:${COL[b.c].c};${sty}" ${attr} role="img" aria-label="${cname(b.c)} ${b.n}${b.gold?t('goldAria'):''}${b.time?t('timeAria'):''}">${b.n}${b.gold?ICON_GOLD:''}${b.time?ICON_TIME:''}</span>`;
+  const bm=b.bomb>0,ex=`${b.ice?' ice':''}${bm?' bomb'+(b.bomb<=3?' hot':''):''}${b.cham?' cham':''}${b.lk?' lk':''}${b.tw?' tw':''}`;
+  const inner=b.tw?`<span class="nm">${b.n}</span><i class="sep"></i><span class="nm">${b.n+1}</span>`:`<span class="nm">${b.n}</span>`;
+  const aria=`${cname(b.c)} ${b.tw?b.n+'-'+(b.n+1):b.n}${b.gold?t('goldAria'):''}${b.time?t('timeAria'):''}${b.ice?t('iceAria'):''}${bm?t('bombAria',{n:Math.ceil(b.bomb)}):''}${b.cham?t('chamAria'):''}${b.lk?t('lockAria'):''}${b.tw?t('twinAria'):''}`;
+  return `<span class="bd ${b.gold?'g':''}${ex} ${cls}" style="--c:${COL[b.c].c};${sty}" ${attr} role="img" aria-label="${aria}">${inner}${b.gold?ICON_GOLD:''}${b.time?ICON_TIME:''}${b.cham?ICON_CHAM:''}${b.lk?ICON_LOCK:''}${b.ice?ICON_ICE:''}${bm?`<i class="fuse"></i><span class="bt2">${Math.ceil(b.bomb)}</span>`:''}</span>`;
 }
 const spk=()=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f6efe1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>'}</svg>`;
 const PAUSE_IC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="#f6efe1"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
@@ -403,30 +527,31 @@ function stringFx(i,beads,m,cm){
 /* ---------- hamleler ---------- */
 function moveResult(to){
   const stt=G.strings.map(s=>s.slice()),tray=G.tray.slice();
-  if(G.sel!==null&&to.str!==undefined){stt[to.str].push(tray[G.sel]);tray[G.sel]=null;return {st:stt,tray,targets:[to.str]}}
+  if(G.sel!==null&&to.str!==undefined){pushB(stt[to.str],to.str,tray[G.sel]);tray[G.sel]=null;return {st:stt,tray,targets:[to.str]}}
   if(G.pick){
     const {i,id}=G.pick,a=stt[i].find(b=>b.id===id);
     stt[i]=stt[i].filter(b=>b.id!==id);
-    if(to.tray!==undefined){const tb=tray[to.tray];stt[i].push(tb);tray[to.tray]=a;return {st:stt,tray,targets:[i]}}
-    if(to.bead){const j=to.bead.i,b=stt[j].find(x=>x.id===to.bead.id);stt[j]=stt[j].filter(x=>x.id!==b.id);stt[j].push(a);stt[i].push(b);return {st:stt,tray,targets:[i,j]}}
-    if(to.str!==undefined){stt[to.str].push(a);return {st:stt,tray,targets:[to.str]}}
+    if(to.tray!==undefined){const tb=tray[to.tray];pushB(stt[i],i,tb);tray[to.tray]=a;return {st:stt,tray,targets:[i]}}
+    if(to.bead){const j=to.bead.i,b=stt[j].find(x=>x.id===to.bead.id);stt[j]=stt[j].filter(x=>x.id!==b.id);pushB(stt[j],j,a);pushB(stt[i],i,b);return {st:stt,tray,targets:[i,j]}}
+    if(to.str!==undefined){pushB(stt[to.str],to.str,a);return {st:stt,tray,targets:[to.str]}}
   }
   return null;
 }
-const valid=r=>r&&r.st.every(fits);
-const fitsSome=b=>G.strings.some(s=>!isFull(s)&&fits([...s,b]));
+const valid=r=>r&&r.st.every((s,i)=>fitsT(s,i));
+const fitsSome=b=>!!b&&!b.lk&&G.strings.some((s,i)=>{if(isFullT(s,i))return false;const c=s.slice();pushB(c,i,b);return fitsT(c,i)});
 function checkStuck(){
+  if(G.tray&&G.tray.some(b=>b&&b.lk)&&!G.tray.some(fitsSome))G.tray.forEach(b=>b&&(b.lk=false));
   G.stuck=!!G.tray&&!G.tray.some(fitsSome);
   if(G.stuck&&G.bag.length){const top=G.bag[G.bag.length-1];if(!fitsSome(top)){const k=G.bag.findIndex(fitsSome);if(k>=0)[G.bag[k],G.bag[G.bag.length-1]]=[top,G.bag[k]]}}
 }
 function unthread(i){
   const s=G.strings[i];if(!s.length||G.lock||G.over)return;
   if(G.pick&&G.pick.i===i)G.pick=null;
-  G.bag.push(...s.map(b=>{delete b.fresh;return b}));shuffle(G.bag);
-  G.strings[i]=[];G.t0-=D().untie*1000;swish();buzz(15);say(t('untied',{i:i+1,s:D().untie}));render();
+  G.bag.push(...s.map(b=>{delete b.fresh;delete b.h;return b}));shuffle(G.bag);
+  G.strings[i]=[];if(G.tleft)G.tleft[i]=25;if(G.frz)G.frz[i]=0;G.t0-=D().untie*1000;swish();buzz(15);say(t('untied',{i:i+1,s:D().untie}));render();
 }
 function targetOk(i){
-  if(G.sel!==null)return !isFull(G.strings[i])&&valid(moveResult({str:i}));
+  if(G.sel!==null)return !isFullT(G.strings[i],i)&&valid(moveResult({str:i}));
   if(G.pick&&G.pick.i!==i)return valid(moveResult({str:i}));
   return null;
 }
@@ -441,20 +566,32 @@ function render(){
   $('#bag').textContent=G.bag.length;$('#swc').textContent=G.swaps;$('.sw').hidden=!has('swap');
   $('#nx').innerHTML=G.bag.length?bead(G.bag[G.bag.length-1]):'';
   $('#bDis').disabled=G.sel===null;
-  $('#tray').innerHTML=G.tray.map((b,i)=>`<button class="${G.sel===i?'sel':''} ${b.fresh?'new':''}" data-tray="${i}" aria-label="${t('beadAria')}">${bead(b)}</button>`).join('');
+  $('#tray').innerHTML=G.tray.map((b,i)=>`<button class="${G.sel===i?'sel':''} ${b.fresh?'new':''} ${b.lk?'lk':''}" data-tray="${i}" aria-label="${t('beadAria')}">${bead(b)}</button>`).join('');
+  const pk=$('#peek');pk.hidden=!(G.peek>0);if(G.peek>0)pk.innerHTML=`<span>${t('it_mag_t')}:</span>${G.bag.slice(-5).reverse().map(b=>bead(b)).join('')}`;
+  const pu=$('#pouch');pu.hidden=!has('pouch');G.pouch=G.pouch||[];
+  pu.setAttribute('aria-label',t('pouch'));if(has('pouch'))pu.innerHTML=[0,1,2].map(k=>{const it=G.pouch[k];return it?`<button data-act="item" data-k="${k}" class="${G.tool&&G.toolK===k?'on':''}" aria-label="${t('it_'+it+'_t')}: ${t('it_'+it+'_s')}">${ITEM_IC[it]}</button>`:`<button disabled aria-label="${t('emptySlot')}"></button>`}).join('');
   G.tray.forEach(b=>b.fresh=false);
   $('#strings').classList.toggle('many',G.strings.length>=4);
   $('#strings').innerHTML=G.strings.map((s,i)=>{
     const done=G.done&&G.done.i===i,show=done?G.done.beads:s;
-    const ok=done?null:targetOk(i),m=bestMode(s),full=isFull(s);
-    const ms=modes(show),lay=ms.length===1?ms[0].slots:show.map(b=>({b}));
-    const beads=lay.map((x,k)=>{
-      if(x.ghost){const c=ms[0].c===null?'220 220 230':COL[ms[0].c].g;return `<span class="gh" style="--c:${c}" aria-label="${t('ghostAria',{v:x.v})}">${x.v}</span>`}
-      const b=x.b,cls=done?'shine':`${b.id===G.lastId?'lastb':''} ${G.pick&&G.pick.id===b.id?'pk':''}`;
-      return bead(b,cls,done?`--d:${k*45}ms`:'',`data-sb="${i}:${b.id}"`);
-    }).join('');
-    return `<div class="str ${ok===true?'fit':ok===false?'nofit':''} ${full?'full':''} ${G.shake===i?'no':''}" data-str="${i}">
-      <div class="hd"><span><b>${t('strN',{i:i+1})}</b> · ${label(s)}</span><span class="bt">${s.length&&!done?`<button class="undo" data-undo="${i}" aria-label="${t('undoAria',{i:i+1})}">${t('undo')}</button>`:''}<button class="close" data-close="${i}" ${m?'':'disabled'}>${m?`${t('finish')} +${m.p}`:t('finish')}</button></span></div>
+    const ok=done?null:targetOk(i),m=bestModeT(s,i),full=isFullT(s,i),ty=TY(i),fz=!done&&G.frz&&G.frz[i]>0;
+    let kk=0;
+    const one=(arr,tyx)=>{
+      const ms=arr.length?modes(arr,tyx):[];let lay=ms.length===1?ms[0].slots:arr.map(b=>({b}));if(tyx==='rev')lay=lay.slice().reverse();
+      let prev=null;
+      return lay.map(x=>{
+        if(x.ghost){const c=ms[0].c===null?'220 220 230':COL[ms[0].c].g;return `<span class="gh" style="--c:${c}" aria-label="${t('ghostAria',{v:x.v})}">${x.v}</span>`}
+        if(x.b===prev)return '';prev=x.b;
+        const b=x.b,cls=done?'shine':`${b.id===G.lastId?'lastb':''} ${G.pick&&G.pick.id===b.id?'pk':''}`;
+        return bead(b,cls,done?`--d:${(kk++)*45}ms`:'',`data-sb="${i}:${b.id}"`);
+      }).join('');
+    };
+    const beads=ty==='knot'?(()=>{const [a,b]=halves(show);return one(a,null)+'<i class="knot" aria-hidden="true"></i>'+one(b,null)})():one(show,ty);
+    const tl=ty==='timed'&&s.length&&!done?` · <span class="tl">${t('tLeft',{n:Math.max(0,Math.ceil(G.tleft[i]))})}</span>`:'';
+    const fzt=fz?` · <span class="fz">${t('frozenN',{n:G.frz[i]})}</span>`:'';
+    const can=m&&!fz;
+    return `<div class="str ${ok===true?'fit':ok===false?'nofit':''} ${full?'full':''} ${G.shake===i?'no':''} ${ty?'t-'+ty:''} ${fz?'frz':''}" data-str="${i}">
+      <div class="hd"><span>${ty?`<span class="ttag">${t('st_'+ty)}</span>`:''}<b>${t('strN',{i:i+1})}</b> · ${label(s,i)}${fzt}${tl}</span><span class="bt">${s.length&&!done?`<button class="undo" data-undo="${i}" aria-label="${t('undoAria',{i:i+1})}">${t('undo')}</button>`:''}<button class="close" data-close="${i}" ${can?'':'disabled'}>${m?`${t('finish')} +${m.p}`:t('finish')}</button></span></div>
       <div class="cord" data-cord="${i}" role="button" tabindex="0" aria-label="${t('strN',{i:i+1})}"><i class="rope ${done?'done':''}"></i><i class="peg l"></i><i class="peg r"></i>${beads}${show.length?'':`<span class="ph">${t('ph')}</span>`}</div>
     </div>`}).join('');
   G.shake=null;
@@ -479,23 +616,45 @@ function floatTxt(i,txt){
   d.animate([{opacity:0,transform:'translate(-50%,-30%) scale(.7)'},{opacity:1,transform:'translate(-50%,-80%) scale(1.15)',offset:.3},{opacity:0,transform:'translate(-50%,-200%) scale(1)'}],{duration:900,easing:'ease-out'}).onfinish=()=>d.remove();
 }
 function reject(i,x){G.shake=i;nope();buzz(25);say(x,'bad');render()}
-function afterMove(targets){for(const i of targets)if(isFull(G.strings[i])){G.lock=true;setTimeout(()=>{G.lock=false;closeStr(i,true)},420);break}}
+function tickFreeze(){const out=[];G.frz=G.frz||G.strings.map(()=>0);G.frz=G.frz.map((v,i)=>{if(v>0&&v-1===0)out.push(i);return Math.max(0,v-1)});return out}
+function settle(){let g=0;G.strings.forEach((s,i)=>s.forEach(b=>{if(b.cham)delete b.cham;if(b.bomb>0){delete b.bomb;g+=20}if(b.ice&&!(G.frz&&G.frz[i]>0))delete b.ice;if(b.lk)delete b.lk}));if(g)G.score+=g;return g}
+function explode(k){
+  const el=document.querySelector(`[data-tray="${k}"] .bd`);if(el){const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,['#ff7b6b','#ffb347','#fff6c2','#333'],40,6,'spark')}
+  G.tray[k]=take();if(G.sel===k)G.sel=null;G.t0-=5000;nope();tone(90,.35,'sawtooth',.08);buzz([60,40,80]);say(t('boom'),'bad');
+}
+function expire(i){
+  const s=G.strings[i];if(G.pick&&G.pick.i===i)G.pick=null;
+  G.bag.push(...s.map(b=>{delete b.fresh;delete b.h;return b}));shuffle(G.bag);
+  G.strings[i]=[];G.tleft[i]=25;G.frz[i]=0;nope();buzz([40,30,40]);say(t('timedOut',{i:i+1}),'bad');
+}
+function afterMove(targets){for(const i of targets)if(isFullT(G.strings[i],i)&&!(G.frz&&G.frz[i]>0)&&bestModeT(G.strings[i],i)){G.lock=true;setTimeout(()=>{G.lock=false;closeStr(i,true)},420);break}}
 
 function place(i){
   if(G.lock||G.over)return;
   if(G.pick){if(G.pick.i===i){G.pick=null;say('');render()}else applySwap({str:i});return}
   if(G.sel===null){say(t('pickFirst'));return}
-  if(isFull(G.strings[i])){reject(i,t('full'));return}
+  if(isFullT(G.strings[i],i)){reject(i,t('full'));return}
   const r=moveResult({str:i});
   if(!valid(r)){reject(i,t('noFit'));return}
   const srcEl=document.querySelector(`[data-tray="${G.sel}"] .bd`),src=srcEl&&srcEl.getBoundingClientRect();
-  const b=G.tray[G.sel];
-  G.strings=r.st;G.tray[G.sel]=take();G.sel=null;G.lastId=b.id;
+  const b=G.tray[G.sel],slot=G.sel;
+  G.strings=r.st;G.tray[slot]=take();G.sel=null;G.lastId=b.id;
+  let unl=false;G.tray.forEach((x,k)=>{if(k!==slot&&x&&x.lk){x.lk=false;unl=true}});
+  const thawed=tickFreeze();
+  if(b.ice){G.frz[i]=2}
+  const msg=[];
+  if(b.ice)msg.push(t('iceMsg'));
+  const bg=settle();
   tink(b.j?8:b.n);buzz(12);
-  if(b.time){G.t0+=8000;say(t('hourglass'),'good')}
-  else if(b.gold)say(t('goldMsg'),'good');
-  else{const ms=modes(G.strings[i]);const w=ms.length===1?ms[0].gaps:0;say(w?t('gaps',{w}):'')}
-  render();flyTo(src,document.querySelector('.cord .lastb'));afterMove([i]);
+  if(b.time){G.t0+=8000;msg.push(t('hourglass'))}
+  else if(b.gold)msg.push(t('goldMsg'));
+  if(bg)msg.push(t('bombSaved'));
+  if(unl)msg.push(t('unlocked'));
+  if(thawed.length)msg.push(t('thawed'));
+  if(msg.length)say(msg.join(' '),'good');
+  else if(TY(i)!=='knot'){const ms=modes(G.strings[i],TY(i));const w=ms.length===1?ms[0].gaps:0;say(w?t('gaps',{w}):'')}else say('');
+  render();flyTo(src,document.querySelector('.cord .lastb'));if(bg)floatTxt(i,'+'+bg);afterMove([i,...thawed]);
+  if(bg&&G.score>=G.target)setTimeout(()=>{if(!G.over&&!G.lock&&G.score>=G.target)end(true)},600);
 }
 function applySwap(to){
   if(!G.swaps){say(t('noSwaps'),'bad');G.pick=null;render();return}
@@ -504,16 +663,18 @@ function applySwap(to){
   G.strings=r.st;G.tray=r.tray;G.tray.forEach(b=>b&&(b.fresh=false));
   if(to.tray!==undefined)G.tray[to.tray].fresh=true;
   G.pick=null;G.swaps--;G.lastId=null;swish();buzz(15);
-  say(t('swapped',{n:G.swaps}),'good');render();afterMove(r.targets);
+  const bg=settle();
+  say(t('swapped',{n:G.swaps})+(bg?' '+t('bombSaved'):''),'good');render();afterMove(r.targets);
 }
 function closeStr(i,auto){
   if(G.lock||G.over)return;
-  const s=G.strings[i],m=bestMode(s);
-  if(!m){say(s.length>=3?t('fillGaps'):t('need3'));return}
+  const s=G.strings[i],m=bestModeT(s,i);
+  if(G.frz&&G.frz[i]>0){say(t('frozenMsg'),'bad');return}
+  if(!m){say(TY(i)==='knot'?t('knotNeed'):s.length>=3?t('fillGaps'):t('need3'));return}
   if(G.pick&&G.pick.i===i)G.pick=null;
   const now=Date.now();G.combo=now-G.lastClose<D().combo?G.combo+1:1;G.lastClose=now;
   const cm=comboMul(),gain=Math.round(m.p*cm);
-  G.score+=gain;G.done={i,beads:s};G.strings[i]=[];G.lock=true;
+  G.score+=gain;G.done={i,beads:s};G.strings[i]=[];if(G.tleft)G.tleft[i]=25;s.forEach(b=>delete b.h);G.lock=true;
   say(`${auto?t('strFull'):''}${m.kind==='seri'?t('runDone'):t('setDone')}${cm>1?t('comboMsg',{c:num(cm)}):''}`,'good');
   render();
   const big=stringFx(i,s,m,cm);
@@ -527,7 +688,7 @@ function saveGame(force){
   if(!G.inPlay||(!G.running&&!force))return;
   const now=Date.now();if(!force&&now-lastSave<400)return;lastSave=now;
   const strip=b=>{const c={...b};delete c.fresh;return c};
-  st('beadline.save',JSON.stringify({phase:'play',diff:G.diff,level:G.level,total:G.total,score:G.score,target:G.target,swaps:G.swaps,strings:G.strings.map(s=>s.map(strip)),tray:G.tray.map(strip),bag:G.bag.map(strip),time:Math.max(1,G.time),uid}));
+  st('beadline.save',JSON.stringify({phase:'play',diff:G.diff,level:G.level,total:G.total,score:G.score,target:G.target,swaps:G.swaps,strings:G.strings.map(s=>s.map(strip)),tray:G.tray.map(strip),bag:G.bag.map(strip),time:Math.max(1,G.time),uid,stypes:G.stypes||[],frz:G.frz||[],tleft:G.tleft||[],pouch:G.pouch||[]}));
 }
 function loadSave(){try{return JSON.parse(st('beadline.save')||'null')}catch(e){return null}}
 function board(){try{return JSON.parse(st('beadline.board')||'[]')}catch(e){return []}}
@@ -596,34 +757,49 @@ function startTimer(){
     $('#tb i').style.width=Math.max(0,Math.min(100,G.time/D().time*100))+'%';
     if(Date.now()-G.lastClose>=D().combo)$('#combo').classList.remove('on');
     if(Date.now()-lastSave>1500)saveGame();
+    let ch=false;const dt=.1;
+    G.tray.forEach((b,k)=>{if(b&&b.bomb>0){const c0=Math.ceil(b.bomb);b.bomb-=dt;if(b.bomb<=0){explode(k);ch=true}else if(Math.ceil(b.bomb)!==c0)ch=true}});
+    G.chT=(G.chT||0)+dt;if(G.chT>=3){G.chT=0;G.tray.forEach(b=>{if(b&&b.cham){b.c=(b.c+1)%4;ch=true}})}
+    G.strings.forEach((s,i)=>{if(TY(i)==='timed'&&s.length&&!(G.done&&G.done.i===i)){const c0=Math.ceil(G.tleft[i]);G.tleft[i]-=dt;if(G.tleft[i]<=0){expire(i);ch=true}else if(Math.ceil(G.tleft[i])!==c0)ch=true}});
+    if(G.peek>0){G.peek-=dt;if(G.peek<=0)ch=true}
+    if(ch&&!G.lock&&!G.over)render();
     if(G.time<=0)end(G.score>=G.target);
   },100);
 }
 function beginLevel(){
-  let f=FEATS.find(x=>x.lv===G.level);
-  if(!f&&G.level>11&&st('beadline.seen5')!=='1')f=FEATS.find(x=>x.key==='five');
-  if(f&&f.key==='five')st('beadline.seen5','1');
+  const seen=new Set((st('beadline.seenF')||'').split(',').filter(Boolean));
+  if(st('beadline.seen5')==='1')seen.add('five');
+  const q=[...FEATS.filter(x=>x.lv<11&&x.lv===G.level),...FEATS.filter(x=>x.lv>=11&&x.lv<=G.level&&!seen.has(x.key))].slice(0,3);
+  q.forEach(x=>{if(x.lv>=11){seen.add(x.key);if(x.key==='five')st('beadline.seen5','1')}});st('beadline.seenF',[...seen].join(','));
+  const f=q.shift();G.introQ=q;
   G.running=false;
   if(f)featureIntro(f);else startLevel();
 }
 function startLevel(){
   Object.assign(G,{target:tgt(G.level),score:0,swaps:has('swap')?3:0,strings:Array.from({length:3+(has('four')?1:0)+(has('five')?1:0)},()=>[]),sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,t0:Date.now(),time:D().time,lastId:null,running:true,inPlay:true});
-  G.bag=newBag();G.tray=[take(),take(),take()];
+  G.bag=newBag();
+  const n=G.strings.length,avail=STYPES.filter(k=>has(k)),cnt=!avail.length?0:G.level>=22?2:1;
+  G.stypes=Array(n).fill(null);G.frz=Array(n).fill(0);G.tleft=Array(n).fill(25);G.peek=0;G.tool=null;G.chT=0;G.pouch=G.pouch||[];
+  const idx=shuffle([...Array(n).keys()]);for(let k=0;k<cnt;k++)G.stypes[idx[k]]=avail[Math.floor(Math.random()*avail.length)];
+  const freshT=avail.find(k=>FEATS.find(f=>f.key===k).lv===G.level);if(freshT)G.stypes[idx[0]]=freshT;
+  const fb={ice:x=>x.ice,bomb:x=>x.bomb>0,cham:x=>x.cham,lock:x=>x.lk,twin:x=>x.tw}[(FEATS.find(f=>f.lv===G.level)||{}).key];
+  if(fb){const k=G.bag.findIndex(fb);if(k>=0){const x=G.bag.splice(k,1)[0];G.bag.splice(G.bag.length-2,0,x)}}
+  G.tray=[take(),take(),take()];
   setProg(G.diff,G.level,G.total);
   closeOv();say(t('start'));render();saveGame(true);startTimer();
 }
 function resumeGame(){
   const s=loadSave();if(!s)return diffPick();
-  if(s.phase==='next'){G={level:s.level,total:s.total,diff:s.diff||'normal'};beginLevel();return}
+  if(s.phase==='next'){G={level:s.level,total:s.total,diff:s.diff||'normal',pouch:s.pouch||((prog()[s.diff||'normal']||{}).pouch)||[]};beginLevel();return}
   uid=Math.max(uid,s.uid||0);
-  G={diff:s.diff||'normal',level:s.level,total:s.total,score:s.score,target:s.target,swaps:s.swaps,strings:s.strings,tray:s.tray,bag:s.bag,sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,lastId:null,time:s.time,running:true,inPlay:true};
+  G={diff:s.diff||'normal',level:s.level,total:s.total,score:s.score,target:s.target,swaps:s.swaps,strings:s.strings,tray:s.tray,bag:s.bag,sel:null,pick:null,combo:0,lastClose:0,lock:false,over:false,done:null,lastId:null,time:s.time,running:true,inPlay:true,stypes:s.stypes||[],frz:(s.frz&&s.frz.length?s.frz:s.strings.map(()=>0)),tleft:(s.tleft&&s.tleft.length?s.tleft:s.strings.map(()=>25)),pouch:s.pouch||[],peek:0,tool:null,chT:0};
   G.t0=Date.now()-(D().time-G.time)*1000;
   closeOv();say(t('start'));render();startTimer();
 }
 const prog=()=>{try{return JSON.parse(st('beadline.progress')||'{}')}catch(e){return {}}};
-function setProg(diff,level,total){const p=prog();p[diff]={level,total};st('beadline.progress',JSON.stringify(p))}
-function contGame(diff){const p=prog()[diff];if(!p)return newGame(diff);st('beadline.save',null);st('beadline.diff',diff);G={level:p.level,total:p.total||0,diff};beginLevel()}
-function newGame(diff){st('beadline.save',null);lastDiff=diff;st('beadline.diff',diff);G={level:1,total:0,diff};beginLevel()}
+function setProg(diff,level,total){const p=prog();p[diff]={level,total,pouch:(G&&G.pouch)||[]};st('beadline.progress',JSON.stringify(p))}
+function contGame(diff){const p=prog()[diff];if(!p)return newGame(diff);st('beadline.save',null);st('beadline.diff',diff);G={level:p.level,total:p.total||0,diff,pouch:p.pouch||[]};beginLevel()}
+function newGame(diff){st('beadline.save',null);lastDiff=diff;st('beadline.diff',diff);G={level:1,total:0,diff,pouch:[]};beginLevel()}
 function diffPick(){
   const cur=st('beadline.diff')||'normal';
   show(`<h2>${t('diffTitle')}</h2><div class="row diffs">${['easy','normal','hard'].map(d=>`<button class="dbtn ${d===cur?'on':''}" data-act="diff" data-d="${d}"><b>${t('d_'+d)}</b><small>${t('dd_'+d)}</small>${(prog()[d]||{}).level>1?`<small class="sv">${t('savedLv',{l:prog()[d].level})}</small>`:''}</button>`).join('')}</div><p class="note">${t('diffNote')}</p><button class="link" data-act="home">${t('back')}</button>`);
@@ -643,9 +819,9 @@ function end(win){
   if(win){
     const left=Math.max(0,Math.ceil(G.time)),stars=left>=45?3:left>=20?2:1;
     G.total+=G.score;
-    setProg(G.diff,G.level+1,G.total);
-    st('beadline.save',JSON.stringify({phase:'next',diff:G.diff,level:G.level+1,total:G.total}));
-    show(`<h2>${t('winTitle',{l:G.level})}</h2><p class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p><p>${t('winText',{s:G.score,t:left})}</p><p>${t('total')}: <b>${G.total}</b> · ${t('nextTarget')} <b>${tgt(G.level+1)}</b></p><button data-act="next">${t('cont')}</button>`);
+    const un=ITEMS.filter(x=>has(x.f)).map(x=>x.k);
+    G.win={stars,left,offers:un.length?shuffle(un).slice(0,3):null,got:null,pend:null};
+    saveNext();winCard();
     fanfare();burstAt(innerWidth/2,innerHeight*.3,['#ffe08a','#ff6b5e','#5a9bff','#ffffff'],80,8,'conf');
   }else{
     const raw=G.total+G.score,final=Math.round(raw*D().rank),rank=addBoard(final,G.level);
@@ -654,6 +830,43 @@ function end(win){
     show(`<h2>${t('timeUp')}</h2><p>${t('runOver',{l:G.level,s:raw})}</p><p>${t('rankPts',{d:t('d_'+G.diff),m:num(D().rank),p:final})}</p><p><b>${rank?t('rankMsg',{r:rank}):t('rankNone')}</b></p><p id="wr"></p><div class="row"><button data-act="cont" data-d="${G.diff}">${t('retryLv',{l:G.level})}</button><button class="alt" data-act="fresh" data-d="${G.diff}">${t('startOver')}</button><button class="alt" data-act="board">${t('leaderboard')}</button><button class="alt" data-act="home">${t('mainMenu')}</button></div>`);
     if(rank&&rank<=3)burstAt(innerWidth/2,innerHeight*.3,['#ffe08a','#ffffff'],60,7,'conf');
     if(CFG())pushBest().then(r=>{const w=$('#wr');if(r&&w)w.innerHTML=`<b>${esc(t('worldMsg',{r}))}</b>`});
+  }
+}
+
+function saveNext(){setProg(G.diff,G.level+1,G.total);st('beadline.save',JSON.stringify({phase:'next',diff:G.diff,level:G.level+1,total:G.total,pouch:G.pouch||[]}))}
+function winCard(){
+  const w=G.win;let ch='';
+  if(w.pend)ch=`<p><b>${t('chestFull')}</b></p><div class="chest">${G.pouch.map((k,i)=>`<button data-act="drop" data-i="${i}">${ITEM_IC[k]}<b>${t('it_'+k+'_t')}</b></button>`).join('')}</div><button class="alt" data-act="chestskip">${t('chestSkip')}</button>`;
+  else if(w.got)ch=`<p><b>${esc(t('chestGot',{x:t('it_'+w.got+'_t')}))}</b></p>`;
+  else if(w.offers)ch=`<p><b>${t('chestTitle')}</b></p><div class="chest">${w.offers.map(k=>`<button data-act="chest" data-k="${k}">${ITEM_IC[k]}<b>${t('it_'+k+'_t')}</b><small>${t('it_'+k+'_s')}</small></button>`).join('')}</div>`;
+  show(`<h2>${t('winTitle',{l:G.level})}</h2><p class="stars">${'★'.repeat(w.stars)}${'☆'.repeat(3-w.stars)}</p><p>${t('winText',{s:G.score,t:w.left})}</p><p>${t('total')}: <b>${G.total}</b> · ${t('nextTarget')} <b>${tgt(G.level+1)}</b></p>${ch}<button data-act="next">${t('cont')}</button>`);
+}
+function freezeClock(){G.time=D().time-(Date.now()-G.t0)/1000;clearInterval(timer);G.running=false;saveGame(true)}
+function thawClock(){G.t0=Date.now()-(D().time-G.time)*1000;G.running=true;closeOv();render();startTimer()}
+function consume(k){G.pouch.splice(k,1);G.tool=null;setProg(G.diff,G.level,G.total)}
+function useItem(k){
+  const it=G.pouch[k];if(!it)return;
+  if(G.tool){const same=G.toolK===k;G.tool=null;if(same){say('');render();return}}
+  if(it==='mag'){G.peek=8;consume(k);say(t('it_mag_u'),'good');render()}
+  else if(it==='shield'){
+    let any=false;G.tray.forEach(b=>{if(b&&b.bomb>0){delete b.bomb;any=true}});
+    const th=[];G.frz=(G.frz||[]).map((v,i)=>{if(v>0){any=true;th.push(i);G.strings[i].forEach(x=>delete x.ice)}return 0});
+    if(!any){say(t('it_shield_no'),'bad');return}
+    consume(k);swish();say(t('it_shield_u'),'good');render();afterMove(th);
+  }
+  else if(it==='cut'){G.tool='cut';G.toolK=k;G.sel=null;G.pick=null;say(t('it_cut_h'));render()}
+  else if(it==='brush'){
+    if(G.sel===null||G.tray[G.sel].j){say(t('it_brush_h'),'bad');return}
+    G.itemK=k;freezeClock();
+    show(`<h2>${t('it_brush_t')}</h2><p>${t('it_brush_p')}</p><div class="pal">${COL.map((c,ci)=>`<button data-act="paint" data-c="${ci}" style="background:rgb(${c.c})" aria-label="${cname(ci)}"></button>`).join('')}</div><button class="alt" data-act="itemcancel">${t('cancel')}</button>`);
+  }
+  else if(it==='magnet'){
+    if(!G.bag.length){say(t('it_empty'),'bad');return}
+    G.itemK=k;freezeClock();
+    const seen=new Set(),opts=[];
+    for(const b of G.bag){const key=b.j?'j':`${b.c}-${b.n}-${b.tw?1:0}`;if(!seen.has(key)){seen.add(key);opts.push(b)}}
+    opts.sort((a,b)=>(a.j?9:a.c)-(b.j?9:b.c)||a.n-b.n);
+    show(`<h2>${t('it_magnet_t')}</h2><p>${t('it_magnet_p')}</p><div class="mgrid">${opts.map(b=>`<button data-act="pull" data-id="${b.id}">${bead(b)}</button>`).join('')}</div><button class="alt" data-act="itemcancel">${t('cancel')}</button>`);
   }
 }
 
@@ -688,7 +901,7 @@ function tutorial(after){
   runDemo($('#demo'),SCRIPTS.base);
 }
 function featureIntro(f){
-  show(`<span class="tag">${t('newFeat',{l:f.lv})}</span><h2>${t('f_'+f.key+'_t')}</h2><p>${t('f_'+f.key+'_d')}</p><div class="demo2" id="demo"></div><p>${t('targetIs',{g:tgt(G.level)})}</p><button data-act="go">${t('startLevel',{l:G.level})}</button>`);
+  show(`<span class="tag">${t('newFeat',{l:f.lv})}</span><h2>${t('f_'+f.key+'_t')}</h2><p>${t('f_'+f.key+'_d')}</p><div class="demo2" id="demo"></div><p>${t('targetIs',{g:tgt(G.level)})}</p><button data-act="go">${G.introQ&&G.introQ.length?t('cont'):t('startLevel',{l:G.level})}</button>`);
   runDemo($('#demo'),SCRIPTS[f.key]);
 }
 
@@ -720,16 +933,31 @@ const SCRIPTS={
  combo:{bowl:[],ropes:[[B('a',3,1),B('b',3,2),B('c',3,3)],[B('d',1,4),B('e',2,4),B('f',0,4)]],steps:[
   {cap:'d_c1',do:S=>{S.glow=[0];S.badge='+6'},fx:0,w:1300},{cap:'d_c2',do:S=>{S.glow=[0,1];S.badge=`${t('combo')} ×${num(1.25)}`},fx:1,w:2400}]},
  four:{bowl:[],ropes:[[],[],[]],steps:[{cap:'d_f1',w:1500},{cap:'d_f2',do:S=>{S.ropes.push([]);S.glow=[3];S.badge='+1'},w:2300}]},
- five:{bowl:[],ropes:[[],[],[],[]],steps:[{cap:'d_v1',w:1500},{cap:'d_v2',do:S=>{S.ropes.push([]);S.glow=[4];S.badge='+1'},w:2300}]}
+ five:{bowl:[],ropes:[[],[],[],[]],steps:[{cap:'d_v1',w:1500},{cap:'d_v2',do:S=>{S.ropes.push([]);S.glow=[4];S.badge='+1'},w:2300}]},
+ pouch:{item:'mag',bowl:[],ropes:[],steps:[{cap:'d_pu1',w:2600},{cap:'d_pu2',w:2600}]},
+ magnet:{item:'magnet',bowl:[],ropes:[],steps:[{cap:'d_mg1',w:3000}]},
+ cut:{item:'cut',bowl:[],ropes:[],steps:[{cap:'d_cut1',w:3000}]},
+ brush:{item:'brush',bowl:[],ropes:[],steps:[{cap:'d_br1',w:3000}]},
+ shield:{item:'shield',bowl:[],ropes:[],steps:[{cap:'d_sh1',w:3000}]},
+ ice:{bowl:[B('i',1,4,{ice:true}),B('x',0,6)],ropes:[[B('p',1,2),B('q',1,3)]],steps:[{cap:'d_ice1',w:1800},{do:S=>{S.sel='i'},w:900},{cap:'d_ice2',do:S=>dplace(S,'i',0),w:2600}]},
+ bomb:{bowl:[B('b',0,5,{bomb:8}),B('x',3,2)],ropes:[[B('p',0,3),B('q',0,4)]],steps:[{cap:'d_bomb1',w:1000},{do:S=>{S.bowl[0].bomb=6},w:900},{do:S=>{S.bowl[0].bomb=5;S.sel='b'},w:900},{cap:'d_bomb2',do:S=>{const r=dplace(S,'b',0);S.ropes[0].forEach(x=>delete x.bomb);S.badge='+20';return r},w:2400}]},
+ cham:{bowl:[B('c',1,5,{cham:true})],ropes:[[B('p',0,3),B('q',0,4)]],steps:[{cap:'d_cham1',w:1100},{do:S=>{S.bowl[0].c=2},w:1000},{do:S=>{S.bowl[0].c=3},w:1000},{cap:'d_cham2',do:S=>{S.bowl[0].c=0;S.sel='c'},w:1200},{do:S=>{const r=dplace(S,'c',0);S.ropes[0].forEach(x=>delete x.cham);return r},w:2200}]},
+ lock:{bowl:[B('l',3,6,{lk:true}),B('x',1,2)],ropes:[[B('p',1,3),B('q',1,4)]],steps:[{cap:'d_lock1',w:1800},{do:S=>{S.sel='x'},w:900},{cap:'d_lock2',do:S=>{const r=dplace(S,'x',0);S.bowl.forEach(b=>b.lk=false);return r},w:2600}]},
+ twin:{bowl:[B('t',3,3,{tw:true})],ropes:[[B('p',3,2),GH(3,3),GH(3,4),B('q',3,5)]],steps:[{cap:'d_tw1',w:1800},{do:S=>{S.sel='t'},w:900},{cap:'d_tw2',do:S=>{const b=S.bowl.shift(),r=S.ropes[0],gi=r.findIndex(x=>x.g);r.splice(gi,2,b);S.sel=null;return [{from:'[data-d="t"]',id:'t'}]},w:2600}]},
+ sgold:{rt:['sgold'],bowl:[B('x',1,4)],ropes:[[B('p',1,2),B('q',1,3)]],steps:[{cap:'d_sg1',w:1600},{do:S=>{S.sel='x'},w:900},{do:S=>dplace(S,'x',0),w:1100},{cap:'d_sg2',do:S=>{S.glow=[0];S.badge='9 × 2 = +18'},fx:0,w:2400}]},
+ rev:{rt:['rev'],bowl:[B('x',0,5)],ropes:[[B('p',0,7),B('q',0,6)]],steps:[{cap:'d_rev1',w:1800},{do:S=>{S.sel='x'},w:900},{do:S=>dplace(S,'x',0),w:1100},{cap:'d_rev2',do:S=>{S.glow=[0];S.badge='+25'},fx:0,w:2400}]},
+ mix:{rt:['mix'],bowl:[B('x',3,4)],ropes:[[B('p',0,2),B('q',1,3)]],steps:[{cap:'d_mix1',w:1800},{do:S=>{S.sel='x'},w:900},{cap:'d_mix2',do:S=>dplace(S,'x',0),w:1200},{do:S=>{S.glow=[0];S.badge='+9'},fx:0,w:2200}]},
+ knot:{rt:['knot'],bowl:[],ropes:[[B('a',0,2),B('b',0,3),{kn:true,id:'k'},B('c',1,6),B('d',2,6)]],steps:[{cap:'d_kn1',w:2600},{cap:'d_kn2',do:S=>{S.glow=[0];S.badge='×1,5'},fx:0,w:2600}]},
+ timed:{rt:['timed'],bowl:[],ropes:[[B('a',2,5),B('b',2,6)]],steps:[{cap:'d_tm1',do:S=>{S.badge='25'},w:1000},{do:S=>{S.badge='24'},w:1000},{do:S=>{S.badge='23'},w:1000},{cap:'d_tm2',do:S=>{S.ropes[0].push(B('c',2,7));S.glow=[0];S.badge='+40'},fx:0,w:2600}]}
 };
 function demoHTML(S){
   const one=b=>b.g?`<span class="gh" style="--c:${COL[b.c].g}">${b.n}</span>`:bead(b,`${S.sel===b.id?'dsel':''} ${S.pk===b.id?'pk':''}`,'',`data-d="${b.id}"`);
-  return `${S.bowl.length?`<div class="dbowl">${S.bowl.map(one).join('')}</div>`:''}${S.ropes.map((r,k)=>`<div class="drope ${S.glow.includes(k)?'glow':''}" data-dr="${k}"><i class="rope"></i><i class="peg l"></i><i class="peg r"></i>${r.map(one).join('')}</div>`).join('')}${S.badge?`<div class="dbadge">${esc(S.badge)}</div>`:''}<p class="dcap" aria-live="polite">${S.cap}</p>`;
+  return `${S.item?`<div class="ditem">${ITEM_IC[S.item]}</div>`:''}${S.bowl.length?`<div class="dbowl">${S.bowl.map(one).join('')}</div>`:''}${S.ropes.map((r,k)=>`<div class="drope ${S.glow.includes(k)?'glow':''} ${S.rt[k]?'t-'+S.rt[k]:''}" data-dr="${k}"><i class="rope"></i><i class="peg l"></i><i class="peg r"></i>${r.map(one).join('')}</div>`).join('')}${S.badge?`<div class="dbadge">${esc(S.badge)}</div>`:''}<p class="dcap" aria-live="polite">${S.cap}</p>`;
 }
 function runDemo(el,sc){
   stopDemo();if(!el||!sc)return;
   const S={};let i=0;
-  const reset=()=>{S.bowl=sc.bowl.map(b=>({...b}));S.ropes=sc.ropes.map(r=>r.map(b=>({...b})));S.sel=null;S.pk=null;S.glow=[];S.badge='';S.cap=''};
+  const reset=()=>{S.bowl=sc.bowl.map(b=>({...b}));S.ropes=sc.ropes.map(r=>r.map(b=>({...b})));S.sel=null;S.pk=null;S.glow=[];S.badge='';S.cap='';S.rt=sc.rt||[];S.item=sc.item||null};
   const step=()=>{
     if(!el.isConnected)return stopDemo();
     if(i===0)reset();
@@ -783,16 +1011,29 @@ document.addEventListener('click',e=>{
     else if(k==='removeme')removeMe();
     else if(k==='tut')tutorial('home');
     else if(k==='tutdone'){SEEN=true;st('beadline.tut','1');home()}
-    else if(k==='go')startLevel();
+    else if(k==='go'){if(G.introQ&&G.introQ.length)featureIntro(G.introQ.shift());else startLevel()}
     else if(k==='next'){G.level++;beginLevel()}
-    else if(k==='discard'&&G.sel!==null&&!G.lock&&!G.over&&G.running){const free=G.stuck;G.tray[G.sel]=take();G.sel=null;if(!free)G.t0-=D().disc*1000;say(free?t('freeSwap'):t('discarded',{s:D().disc}));render()}
+    else if(k==='chest'&&G.win&&!G.win.got){const it=a.dataset.k;G.pouch=G.pouch||[];if(G.pouch.length<3){G.pouch.push(it);G.win.got=it;saveNext()}else G.win.pend=it;winCard()}
+    else if(k==='drop'&&G.win&&G.win.pend){G.pouch[+a.dataset.i]=G.win.pend;G.win.got=G.win.pend;G.win.pend=null;saveNext();winCard()}
+    else if(k==='chestskip'&&G.win){G.win.pend=null;G.win.offers=null;winCard()}
+    else if(k==='item'&&G.running&&!G.over&&!G.lock)useItem(+a.dataset.k)
+    else if(k==='itemcancel')thawClock();
+    else if(k==='paint'){const b=G.tray[G.sel];if(b){b.c=+a.dataset.c;delete b.cham}consume(G.itemK);thawClock();say(t('it_brush_u'),'good')}
+    else if(k==='pull'){const id=+a.dataset.id,bi=G.bag.findIndex(x=>x.id===id);if(bi>=0){const nb=G.bag.splice(bi,1)[0];let slot=G.sel!==null?G.sel:G.tray.findIndex(x=>x&&!x.lk);if(slot<0)slot=0;const old=G.tray[slot];G.bag.splice(Math.floor(Math.random()*(G.bag.length+1)),0,old);nb.fresh=true;G.tray[slot]=nb;G.sel=null}consume(G.itemK);thawClock();say(t('it_magnet_u'),'good')}
+    else if(k==='discard'&&G.sel!==null&&!G.lock&&!G.over&&G.running){const free=G.stuck,sl=G.sel;G.tray[sl]=take();G.tray.forEach((x,q)=>{if(q!==sl&&x&&x.lk)x.lk=false});G.sel=null;if(!free)G.t0-=D().disc*1000;say(free?t('freeSwap'):t('discarded',{s:D().disc}));render()}
     return}
   if(!G.running||G.over||G.lock)return;
   const c=e.target.closest('[data-close]');if(c){closeStr(+c.dataset.close);return}
   const u=e.target.closest('[data-undo]');if(u){unthread(+u.dataset.undo);return}
   const tr=e.target.closest('[data-tray]');
-  if(tr){const i=+tr.dataset.tray;if(G.pick){applySwap({tray:i});return}G.sel=G.sel===i?null:i;tone(1400,.05,'sine',.05);render();return}
+  if(tr){const i=+tr.dataset.tray;if(G.tool){G.tool=null}if(G.tray[i]&&G.tray[i].lk){nope();say(t('locked'),'bad');return}if(G.pick){applySwap({tray:i});return}G.sel=G.sel===i?null:i;tone(1400,.05,'sine',.05);render();return}
   const sb=e.target.closest('[data-sb]');
+  if(G.tool==='cut'){
+    if(!sb){say(t('it_cut_h'));return}
+    const [si,id]=sb.dataset.sb.split(':').map(Number),s0=G.strings[si],ns=s0.filter(b=>b.id!==id);
+    if(!fitsT(ns,si)){reject(si,t('badSwap'));return}
+    const b=s0.find(x=>x.id===id);delete b.h;G.strings[si]=ns;G.bag.push(b);if(!ns.length)G.tleft[si]=25;consume(G.toolK);swish();buzz(15);say(t('it_cut_u'),'good');render();return;
+  }
   if(sb&&G.sel===null&&has('swap')){
     const [si,id]=sb.dataset.sb.split(':').map(Number);
     if(G.pick&&G.pick.id===id){G.pick=null;say('');render();return}

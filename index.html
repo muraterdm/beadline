@@ -229,6 +229,7 @@ details li{margin:6px 0}details b{color:var(--ink)}
 .pouch button.on{outline:3px solid #ff9cc4;outline-offset:1px}
 .pouch button:disabled{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.18)}
 .pouch svg,.chest svg{width:24px;height:24px}
+.itic{display:flex;width:68px;height:68px;margin:0 auto 4px;border-radius:18px;background:#123a4a;align-items:center;justify-content:center}.itic svg{width:40px;height:40px}
 .peek{position:relative;display:flex;gap:4px;justify-content:center;align-items:center;margin-top:10px;font-size:13px;color:#f2dcc0}
 .peek .bd{--s:28px}
 .card .chest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -278,7 +279,7 @@ f_four_t:'Dördüncü ip',f_four_d:'Masada artık 4 ip var. Daha çok seçenek, 
 mixedC:'karışık renk',frozenN:'donuk · {n} hamle',tLeft:'{n} sn',frozenMsg:'Bu ip donuk, diğer iplere boncuk dizdikçe buz erir.',knotNeed:'Düğümün iki yanında da tamam bir seri ya da grup olmalı (en az 2 boncuk).',
 iceAria:', buzlu',bombAria:', bomba, {n} saniye',chamAria:', bukalemun',lockAria:', kilitli',twinAria:', ikiz',
 boom:'Bomba patladı! −5 saniye.',bombSaved:'Bomba kurtarıldı: +20 puan!',locked:'Bu boncuk kilitli: önce kasedeki başka bir boncuğu kullan.',unlocked:'Kilit açıldı!',iceMsg:'Buzlu boncuk: bu ip 2 hamle donuk.',thawed:'Buz eridi!',timedOut:'{i}. ipin süresi doldu, boncuklar torbaya döndü.',
-pouch:'Tılsım kesesi',emptySlot:'Boş yuva',cancel:'Vazgeç',
+pouch:'Tılsım kesesi',emptySlot:'Boş yuva',cancel:'Vazgeç',useIt:'Kullan',sureT:'Emin misin?',sureNew:'Baştan başlarsan {d} ilerlemen (Seviye {l}) ve kesendeki {n} tılsım silinir.',sureYes:'Evet, baştan başla',
 it_mag_t:'Büyüteç',it_magnet_t:'Mıknatıs',it_cut_t:'Makas',it_brush_t:'Fırça',it_shield_t:'Kalkan',
 it_mag_s:'Sıradaki 5 boncuk',it_magnet_s:'Torbadan boncuk çek',it_cut_s:'İpten boncuk kes',it_brush_s:'Boncuğu boya',it_shield_s:'Bomba ve buzu durdur',
 it_mag_u:'Büyüteç: sıradaki 5 boncuk birkaç saniye görünüyor.',it_magnet_p:'Torbadan istediğin boncuğu seç. Seçili kase boncuğunun yerine geçer.',it_magnet_u:'Mıknatıs boncuğu kaseye çekti!',it_cut_h:'Makas: ipte kesmek istediğin boncuğa dokun.',it_cut_u:'Boncuk kesildi, sıradaki boncuk o oldu.',it_brush_h:'Fırça için önce kaseden bir boncuk seç.',it_brush_p:'Seçili boncuğu hangi renge boyayalım?',it_brush_u:'Boncuk boyandı!',it_shield_u:'Kalkan: bombalar söndü, buzlar eridi.',it_shield_no:'Şu an söndürülecek bomba ya da donuk ip yok.',it_empty:'Torba boş.',
@@ -325,7 +326,7 @@ f_four_t:'Fourth string',f_four_d:'There are now 4 strings on the table. More op
 mixedC:'mixed colors',frozenN:'frozen · {n} moves',tLeft:'{n} s',frozenMsg:'This string is frozen. The ice melts as you string beads elsewhere.',knotNeed:'Both sides of the knot need a complete run or set (at least 2 beads).',
 iceAria:', frozen',bombAria:', bomb, {n} seconds',chamAria:', chameleon',lockAria:', locked',twinAria:', twin',
 boom:'The bomb went off! −5 seconds.',bombSaved:'Bomb defused: +20 points!',locked:'This bead is locked: use another bead from the bowl first.',unlocked:'Unlocked!',iceMsg:'Frozen bead: this string is frozen for 2 moves.',thawed:'The ice melted!',timedOut:'String {i} ran out of time, its beads went back to the bag.',
-pouch:'Charm pouch',emptySlot:'Empty slot',cancel:'Cancel',
+pouch:'Charm pouch',emptySlot:'Empty slot',cancel:'Cancel',useIt:'Use',sureT:'Are you sure?',sureNew:'Starting over deletes your {d} progress (Level {l}) and the {n} charm(s) in your pouch.',sureYes:'Yes, start over',
 it_mag_t:'Magnifier',it_magnet_t:'Magnet',it_cut_t:'Scissors',it_brush_t:'Brush',it_shield_t:'Shield',
 it_mag_s:'See the next 5 beads',it_magnet_s:'Pull a bead from the bag',it_cut_s:'Cut a bead off a string',it_brush_s:'Paint a bead',it_shield_s:'Stop bombs and ice',
 it_mag_u:'Magnifier: the next 5 beads are shown for a few seconds.',it_magnet_p:'Pick any bead in the bag. It replaces the selected bowl bead.',it_magnet_u:'The magnet pulled the bead into the bowl!',it_cut_h:'Scissors: tap the bead on a string you want to cut.',it_cut_u:'Bead cut off. It is now the next bead.',it_brush_h:'Pick a bead in the bowl first, then use the brush.',it_brush_p:'Which color should the selected bead be?',it_brush_u:'Bead painted!',it_shield_u:'Shield: bombs defused, ice melted.',it_shield_no:'There is no bomb or frozen string right now.',it_empty:'The bag is empty.',
@@ -844,6 +845,17 @@ function winCard(){
 function freezeClock(){G.time=D().time-(Date.now()-G.t0)/1000;clearInterval(timer);G.running=false;saveGame(true)}
 function thawClock(){G.t0=Date.now()-(D().time-G.time)*1000;G.running=true;closeOv();render();startTimer()}
 function consume(k){G.pouch.splice(k,1);G.tool=null;setProg(G.diff,G.level,G.total)}
+function askItem(k){
+  const it=G.pouch[k];if(!it)return;
+  if(G.tool){G.tool=null;say('');}
+  freezeClock();
+  show(`<div class="itic">${ITEM_IC[it]}</div><h2>${t('it_'+it+'_t')}</h2><p>${t('it_'+it+'_s')}</p><div class="row"><button data-act="itemok" data-k="${k}">${t('useIt')}</button><button class="alt" data-act="itemcancel">${t('cancel')}</button></div>`);
+}
+function askFresh(d){
+  const p=prog()[d],n=((p&&p.pouch)||[]).length;
+  if(!p||(p.level<=1&&!n))return newGame(d);
+  show(`<h2>${t('sureT')}</h2><p>${t('sureNew',{d:t('d_'+d),l:p.level,n})}</p><div class="row"><button class="alt" data-act="freshok" data-d="${d}">${t('sureYes')}</button><button data-act="cont" data-d="${d}">${t('contLv',{l:p.level})}</button></div>`);
+}
 function useItem(k){
   const it=G.pouch[k];if(!it)return;
   if(G.tool){const same=G.toolK===k;G.tool=null;if(same){say('');render();return}}
@@ -1003,7 +1015,8 @@ document.addEventListener('click',e=>{
     else if(k==='new')diffPick();
     else if(k==='diff')progPick(a.dataset.d);
     else if(k==='cont')contGame(a.dataset.d);
-    else if(k==='fresh')newGame(a.dataset.d);
+    else if(k==='fresh')askFresh(a.dataset.d);
+    else if(k==='freshok')newGame(a.dataset.d);
     else if(k==='resume')resumeGame();
     else if(k==='home')home();
     else if(k==='board')boardView();
@@ -1016,7 +1029,8 @@ document.addEventListener('click',e=>{
     else if(k==='chest'&&G.win&&!G.win.got){const it=a.dataset.k;G.pouch=G.pouch||[];if(G.pouch.length<3){G.pouch.push(it);G.win.got=it;saveNext()}else G.win.pend=it;winCard()}
     else if(k==='drop'&&G.win&&G.win.pend){G.pouch[+a.dataset.i]=G.win.pend;G.win.got=G.win.pend;G.win.pend=null;saveNext();winCard()}
     else if(k==='chestskip'&&G.win){G.win.pend=null;G.win.offers=null;winCard()}
-    else if(k==='item'&&G.running&&!G.over&&!G.lock)useItem(+a.dataset.k)
+    else if(k==='item'&&G.running&&!G.over&&!G.lock){const i=+a.dataset.k;if(G.tool&&G.toolK===i)useItem(i);else askItem(i)}
+    else if(k==='itemok'&&G.pouch&&G.pouch[+a.dataset.k]){thawClock();useItem(+a.dataset.k)}
     else if(k==='itemcancel')thawClock();
     else if(k==='paint'){const b=G.tray[G.sel];if(b){b.c=+a.dataset.c;delete b.cham}consume(G.itemK);thawClock();say(t('it_brush_u'),'good')}
     else if(k==='pull'){const id=+a.dataset.id,bi=G.bag.findIndex(x=>x.id===id);if(bi>=0){const nb=G.bag.splice(bi,1)[0];let slot=G.sel!==null?G.sel:G.tray.findIndex(x=>x&&!x.lk);if(slot<0)slot=0;const old=G.tray[slot];G.bag.splice(Math.floor(Math.random()*(G.bag.length+1)),0,old);nb.fresh=true;G.tray[slot]=nb;G.sel=null}consume(G.itemK);thawClock();say(t('it_magnet_u'),'good')}

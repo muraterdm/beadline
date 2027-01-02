@@ -1,5 +1,5 @@
 // Beadline offline cache
-const CACHE = 'beadline-v9';
+const CACHE = 'beadline-v10';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
